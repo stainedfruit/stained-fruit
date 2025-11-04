@@ -1,0 +1,46 @@
+@import "tailwindcss";
+/* @plugin "@tailwindcss/typography"; */
+
+@theme {
+  --color-brand-accent:rgb(208, 186, 75);
+  --color-brand-tan: #f7f3ea;
+  --color-brand-black: #232323;
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+::selection {
+	background-color: var(--color-brand-black);
+	color: #ffffff;
+}
+
+* {
+	box-sizing: border-box;
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: "Manrope", serif;
+	  /* font-family: "Manrope", sans-serif; */
+}
+
+@keyframes gradient-shift {
+	0%, 100% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+}
+
+.animated-gradient {
+	background: linear-gradient(90deg, #f1da68,rgb(218, 190, 68), #f3e189,rgb(224, 185, 54), #f6e8a5,rgb(226, 202, 78));
+	background-size: 200% 200%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	animation: gradient-shift 5s ease infinite;
+}
