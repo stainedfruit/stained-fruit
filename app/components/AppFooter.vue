@@ -1,10 +1,23 @@
+<script setup lang="ts">
+import { footer_links } from '~/assets/data';
+
+</script>
+
 <template lang="pug">
-footer(class="py-20 bg-gray-100 flex flex-col gap-32 selection:!bg-black")
+footer(class="py-20 bg-gray-100 flex flex-col gap-12 lg:gap-32 selection:!bg-black")
 	.cta-container(class="px-4 lg:px-16")
 		.cta-content(class="flex flex-col gap-8")
-			h1(class="text-white/ text-8xl font-medium text-center tracking-tighter leading-snug") Let's scale your #[br] brand, together.
+			h1(class="font-outfit text-6xl lg:text-8xl font-medium text-center tracking-tighter leading-snug") Let's scale your #[br] brand, together#[span(class="text-brand-accent") .]
 			p(class="text-white/ text-center text-xl") Reach out to us: #[NuxtLink(to="mailto:hello@stainedfruit.com" class="text-brand-accent hover:underline duration-300") hello@stainedfruit.com]
-	.footer-container(class="px-4 lg:px-16 text-white/")
+	.footer-header-mobile(class="lg:hidden px-8 flex jusify-center items-center gap-8")
+		svg-logo(class="size-40")
+		.address(class="flex flex-col gap-2")
+			p 93 Remington Street, #[br] Bridgeport, Connecticut
+			.contact-info(class="flex flex-col")
+				NuxtLink(to="mailto:hello@stainedfruit.com" class="hover:underline duration-300") hello@stainedfruit.com
+				NuxtLink(to="tel:+16179590984" class="hover:underline duration-300") +1 (617) 959-0984
+	Accordion(:accordion-items="footer_links" class="block lg:hidden" reason="links")
+	.footer-container(class="hidden lg:block px-4 lg:px-16 text-white/")
 		.footer-grid(class="flex justify-between")
 			.column(class="flex flex-col gap-8")
 				svg-logo(class="size-32")
@@ -36,7 +49,7 @@ footer(class="py-20 bg-gray-100 flex flex-col gap-32 selection:!bg-black")
 					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") LinkedIn]
 	.subfooter-container(class="px-4 lg:px-16 text-white flex")
 		.copyright(class="text-zinc-500 text-sm me-auto") © 2025, Stained Fruit LLC
-		ul(class="text-zinc-500 text-sm flex flex-wrap gap-2")
+		ul(class="hidden lg:flex text-zinc-500 text-sm flex-wrap gap-2")
 			li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Privacy Policy]
 			li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Terms of Service]
 </template>

@@ -22,8 +22,16 @@
 	scroll-behavior: smooth;
 }
 
-body {
+@utility font-outfit {
+	font-family: "Outfit", serif;
+}
+
+@utility font-manrope {
 	font-family: "Manrope", serif;
+}
+
+body {
+	font-family: "Jost", serif;
 	  /* font-family: "Manrope", sans-serif; */
 }
 

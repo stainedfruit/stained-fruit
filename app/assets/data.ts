@@ -1,70 +1,117 @@
 export const accordion = [
 	{
-		title: 'How does the AI-powered discovery work?',
-		content: 'Our AI algorithm analyzes your profile, skills, preferences, and goals to match you with the most relevant professionals in your field. The system considers factors like expertise areas, availability, location, and mutual connections to suggest the best possible matches for networking, mentorship, or collaboration opportunities.'
+		title: 'What services does Stained Fruit offer?',
+		content: 'Stained Fruit is a full-service creative agency specializing in brand identity design, website development, visual design, and digital strategy. We help businesses transform their brand presence through comprehensive design solutions including logo design, brand guidelines, responsive websites, user experience design, and creative direction across all digital and print touchpoints.'
 	},
 	{
-		title: 'Can I schedule meetings across different time zones?',
-		content: 'Yes! Our smart scheduling system automatically handles time zone conversions and displays available slots in your local time. You can easily book, reschedule, or cancel appointments with professionals from anywhere in the world, and the system will ensure both parties see the correct times for their respective time zones.'
+		title: 'How long does a typical project take?',
+		content: 'Project timelines vary depending on scope and complexity. A brand identity project typically takes 4-8 weeks, while website development can range from 6-12 weeks depending on the size and features required. We provide detailed timelines during our initial consultation and keep you updated throughout the process with regular check-ins and milestone reviews.'
 	},
 	{
-		title: 'What security measures are in place for virtual meetings?',
-		content: 'All virtual meetings on MeetProf are conducted through our secure, encrypted platform. We use end-to-end encryption for video calls, secure file sharing with access controls, and maintain strict privacy policies. Your conversations and shared documents are protected with enterprise-grade security standards.'
+		title: 'What is your design process like?',
+		content: 'Our process begins with a deep discovery phase where we learn about your business, target audience, and goals. We then move into strategy and concept development, followed by design iterations with your feedback. We refine the work through collaborative revisions until we achieve the perfect solution. Finally, we deliver all assets and provide guidance on implementation to ensure your brand is ready to make an impact.'
 	},
 	{
-		title: 'How do payments and invoicing work on the platform?',
-		content: 'Our integrated payment system supports multiple payment methods including credit cards, bank transfers, and digital wallets. Professionals can set their rates, generate automatic invoices, and receive payments directly through the platform. We handle all payment processing securely and provide detailed transaction records for both parties.'
+		title: 'How do you handle revisions and feedback?',
+		content: 'We believe in collaborative partnerships and include multiple rounds of revisions in our project scope. We use structured feedback sessions and clear communication channels to ensure your vision is realized. Our team is responsive and dedicated to refining the work until it exceeds your expectations, with revision rounds clearly outlined in each project proposal.'
 	},
 	{
-		title: 'Can I use MeetProf for group sessions or team meetings?',
-		content: 'Absolutely! MeetProf supports both one-on-one meetings and group sessions with up to 50 participants. You can organize team meetings, workshops, webinars, or networking events. The platform includes features like screen sharing, breakout rooms, and collaborative whiteboards for enhanced group interactions.'
+		title: 'What deliverables will I receive at the end of the project?',
+		content: 'Deliverables vary by project type but typically include all source files, brand guidelines documentation, web assets, and any additional materials specified in your project scope. For branding projects, you\'ll receive logo files in multiple formats, color palettes, typography guidelines, and usage instructions. For websites, you\'ll receive a fully functional, responsive site with all necessary files and documentation.'
 	},
 	{
-		title: 'How do reviews and ratings help build my professional reputation?',
-		content: 'After each meeting, both parties can leave detailed reviews and ratings based on their experience. These reviews help build your professional credibility and make it easier for others to find and connect with you. High ratings and positive feedback increase your visibility in search results and recommendations.'
+		title: 'Do you work with businesses of all sizes?',
+		content: 'Yes! Stained Fruit works with startups, growing businesses, and established organizations across various industries. Whether you\'re launching a new brand or refreshing an existing one, we tailor our approach to meet your specific needs, budget, and timeline. We\'ve successfully delivered projects for everything from innovative startups to established enterprises.'
 	},
 	{
-		title: 'Is there a mobile app available?',
-		content: 'Yes! MeetProf is available as a mobile app for both iOS and Android devices. The mobile app includes all core features like scheduling, messaging, video calls, and profile management. You can stay connected and manage your professional network on the go with full functionality across all devices.'
+		title: 'How do I get started with a project?',
+		content: 'Getting started is easy! Simply reach out through our contact form or email, and we\'ll schedule an initial consultation to discuss your project goals, timeline, and budget. We\'ll then provide a detailed proposal outlining the scope, process, and investment. Once approved, we\'ll kick off the project with a discovery session to dive deep into your brand and objectives.'
 	}
 ]
 
 export const reviews = [
 	{
 		content: "Working with Stained Fruit transformed our brand identity completely. Their attention to detail and creative vision exceeded all expectations. The team's ability to capture our essence and translate it into a stunning visual language was remarkable.",
-		author: "Sarah Mitchell",
+		author: "Akosua Mensah",
 		position: "CEO",
-		company: "Horizon Technologies"
+		company: "Horizon Tech"
 	},
 	{
 		content: "Stained Fruit delivered a website that not only looks incredible but performs flawlessly. Their technical expertise combined with artistic sensibility resulted in a platform that has significantly increased our online conversions.",
-		author: "Marcus Chen",
+		author: "Kwame Boateng",
 		position: "Head of Marketing",
 		company: "Verde Collective"
 	},
 	{
 		content: "The branding work Stained Fruit created for us has been a game-changer. Every touchpoint they designed resonates with our audience and stands out in a crowded market. Truly exceptional work from a world-class team.",
-		author: "Emma Rodriguez",
+		author: "Adwoa Asante",
 		position: "Founder & Creative Director",
 		company: "Luna Studios"
-	},
-	{
-		content: "From strategy to execution, Stained Fruit exceeded every benchmark. Their marketing campaigns helped us reach audiences we never thought possible, with creative that actually connects and converts.",
-		author: "James Thornton",
-		position: "VP of Growth",
-		company: "Apex Ventures"
-	},
-	{
-		content: "Partnering with Stained Fruit was one of the best decisions we've made. Their holistic approach to our digital presence has elevated our brand and driven measurable results across all channels.",
-		author: "Olivia Park",
-		position: "Chief Brand Officer",
-		company: "Meridian Group"
-	},
-	{
-		content: "The team at Stained Fruit brought fresh perspectives and innovative solutions to every challenge. Their collaborative process made the entire experience smooth and the results speak for themselves.",
-		author: "David Okonkwo",
-		position: "Director of Product",
-		company: "Catalyst Labs"
 	}
 ]
 
+export const footer_links = [
+	{
+		title: 'Resources',
+		links: [
+			{
+				title: 'Privacy Policy',
+				href: '/privacy-policy'
+			},
+			{
+				title: 'Terms of Use',
+				href: '/terms'
+			}
+		]
+	},
+	{
+		title: 'Services',
+		links: [
+			{
+				title: 'Website Development',
+				href: '/#'
+			},
+			{
+				title: 'Branding',
+				href: '/#'
+			},
+			{
+				title: 'AI Automation',
+				href: '/#'
+			},
+			{
+				title: 'Email Marketing',
+				href: '/#'
+			},
+			{
+				title: 'Digital Analytics',
+				href: '/#'
+			},
+			{
+				title: 'Social Media',
+				href: '/#'
+			},
+			{
+				title: 'Content Creation',
+				href: '/#'
+			},
+		]
+	},
+	{
+		title: 'Socials',
+		links: [
+			{
+				title: 'Instagram',
+				href: 'https://www.instagram.com/stainedfruit/'
+			},
+			{
+				title: 'Twitter',
+				href: 'https://x.com/stainedfruit'
+			},
+			{
+				title: 'LinkedIn',
+				href: 'https://www.linkedin.com/company/stainedfruit/'
+			},
+		]
+	},
+]
