@@ -52,7 +52,7 @@ watch(() => props.show, (newValue) => {
 div
 	nav(ref="menu" class="fixed top-0 right-0 z-20 bg-[#f6f3eb] backdrop-blur-lg w-full h-dvh px-4 lg:px-16 py-20 flex items-end" v-if="isVisible")
 		div
-			ul(class="*:tracking-tight uppercase font-light text-white/ space-y-4 text-6xl lg:text-7xl pt-12 font-manrope")
+			ul(class="*:tracking-tight uppercase font-light space-y-4 text-6xl lg:text-7xl pt-12 font-manrope")
 				li(ref="list" v-for="(item, index) in nav" :key="index") #[NuxtLink(:to="item.href" exactActiveClass='active' @click="$emit('toggleShow')" class="hover:text-brand-accent duration-300") {{ item.name }}]
 </template>
 

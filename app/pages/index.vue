@@ -77,7 +77,7 @@ div
 					.heading(class="flex flex-col gap-2")
 						p(class="text-brand-accent") Our Agency
 						h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") Stained Fruit
-					p(class="text-zinc-500 text-justify") Stained Fruit is a creative agency specializing in helping brands stand out in the digital landscape. Our multidisciplinary team combines design, strategy, and marketing expertise to create unique web experiences, compelling brand identities, and innovative campaigns for both startups and established businesses. #[br] #[br] We value close collaboration with every client, prioritizing open communication and a shared vision throughout the project. Our services span website and UI design, brand development, digital marketing, and content creation, all tailored to drive real results. #[br] #[br] What sets us apart is our dedication to creativity, forward-thinking solutions, and a relentless pursuit of excellence. We embrace new technologies and trends to ensure our clients stay ahead. At Stained Fruit, we don’t just deliver creative services—we forge genuine partnerships for growth and success.
+					p(class="text-zinc-500") Stained Fruit is a creative agency specializing in helping brands stand out in the digital landscape. Our multidisciplinary team combines design, strategy, and marketing expertise to create unique web experiences, compelling brand identities, and innovative campaigns for both startups and established businesses. #[br] #[br] We value close collaboration with every client, prioritizing open communication and a shared vision throughout the project. Our services span website and UI design, brand development, digital marketing, and content creation, all tailored to drive real results. #[br] #[br] What sets us apart is our dedication to creativity, forward-thinking solutions, and a relentless pursuit of excellence. We embrace new technologies and trends to ensure our clients stay ahead. At Stained Fruit, we don’t just deliver creative services—we forge genuine partnerships for growth and success.
 
 	section#billboard(class="h-[50vh] lg:h-screen overflow-hidden flex items-center justify-center")
 		.billboard-container(class="flex flex-col gap-6 lg:gap-8 rotate-12")
@@ -108,12 +108,12 @@ div
 					h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") Frequently asked questions
 					p(class="text-zinc-500") Everything you need to know about Stained Fruit.
 				.accordion(class="lg:col-span-2")
-					.accordion-item(v-for="(item, idx) in accordion" :key="idx" class="font-light first:border-none/ border-t/ border-neutral-200/")
+					.accordion-item(v-for="(item, idx) in accordion" :key="idx" class="font-light")
 						.accordion-header(class="py-6 px-2 lg:px-6 flex items-center cursor-pointer hover:bg-neutral-100 transition-all duration-300" @click="toggleAcc(idx)")
-							h3(class="capitalize text-xl transition-all duration-300") {{ item.title }}
+							h3(class="capitalize text-lg lg:text-xl transition-all duration-300 max-lg:w-[90%]") {{ item.title }}
 							div(class="ms-auto shrink-0 w-6 h-6 flex items-center justify-center origin-center duration-300" :class="{ 'rotate-45': isOpen(idx) }")
 								svg-plus(class="size-20 fill-black")
 						.accordion-content(class="overflow-hidden transition-all duration-300 ease-in-out" :class="{ 'max-h-0 pb-0': !isOpen(idx), 'max-h-96 py-6': isOpen(idx) }")
 							.accordion-inner(class="px-2 lg:px-6")
-								p(class="capitalize text-neutral-500 whitespace-pre-line leading-relaxed") {{ item.content }}
+								p(class="capitalize text-zinc-600 lg:text-neutral-500 whitespace-pre-line leading-relaxed") {{ item.content }}
 </template>
