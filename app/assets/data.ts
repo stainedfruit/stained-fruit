@@ -50,6 +50,48 @@ export const reviews = [
 	}
 ]
 
+export const services = [
+	{
+		title: 'Web Development',
+		image: '/services/web-dev.jpg',
+		description: `At Stained Fruit, our web development services are designed to elevate your brand and create seamless digital experiences. From bespoke website design and development to interactive web applications, we turn ideas into high-performing, visually engaging platforms.
+		
+		Our services include responsive website and UI/UX design, custom web development (Nuxt.js, Vue.js), e-commerce solutions, web animation and microinteractions, performance optimization, content management systems, and third-party API integrations.
+		
+		We collaborate closely throughout every stage, from wireframes and prototyping to final deployment and ongoing support. Whether you're launching a new product or reinventing your digital presence, Stained Fruit delivers web solutions that are scalable, user-friendly, and future-ready.`,
+		button: {
+			title: 'Web Development',
+			path: '#'
+		}
+	},
+	{
+		title: 'Branding',
+		image: '/services/branding.jpg',
+		description: `Your brand is more than just a logo—it's the complete identity that tells your story and connects with your audience. At Stained Fruit, we craft comprehensive brand identities that resonate deeply and stand out in competitive markets.
+		
+		Our branding services encompass logo design, brand strategy and positioning, visual identity systems, brand guidelines and style guides, typography selection, color palette development, packaging design, and brand voice and messaging.
+		
+		We work closely with you to understand your values, mission, and target audience, then translate that into a cohesive brand experience across all touchpoints. From initial concept to final implementation, we ensure your brand communicates authentically and memorably.`,
+		button: {
+			title: 'Branding',
+			path: '#'
+		}
+	},
+	{
+		title: 'Digital Marketing',
+		image: '/services/marketing.jpg',
+		description: `Drive growth and engagement with strategic digital marketing campaigns that deliver measurable results. Stained Fruit combines creative excellence with data-driven strategies to help your brand reach the right audience at the right time.
+		
+		Our digital marketing services include social media strategy and management, email marketing campaigns, search engine optimization (SEO), pay-per-click (PPC) advertising, content marketing, influencer partnerships, and marketing automation.
+		
+		We analyze your market, competitors, and audience behavior to develop campaigns that not only capture attention but drive conversions. With continuous optimization and performance tracking, we ensure your marketing investment delivers maximum ROI and sustainable growth.`,
+		button: {
+			title: 'Digital Marketing',
+			path: '#'
+		}
+	},
+]
+
 export const footer_links = [
 	{
 		title: 'Resources',
@@ -115,3 +157,4 @@ export const footer_links = [
 		]
 	},
 ]
+

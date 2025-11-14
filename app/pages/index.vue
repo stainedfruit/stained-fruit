@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import WebGLFluidEnhanced from 'webgl-fluid-enhanced'
-import { accordion, reviews } from '~/assets/data'
+import { accordion, reviews, services } from '~/assets/data'
 const { $gsap } = useNuxtApp() as any
 
 const canvas = ref<HTMLCanvasElement | null>(null)
@@ -66,7 +66,7 @@ div
 		.content(class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 px-4 pointer-events-none")
 			h1(class="font-outfit text-3xl lg:text-5xl leading-snug tracking-tighter text-center font-extralight lowercase") The Leading #[span(class="font-bold animated-gradient") Creative Design #[br] & Marketing] Growth Agency
 			p(class="w-full lg:w-1/2 mx-auto text-center text-zinc-600") We're Stained Fruit, a #[span(class="font-medium text-black") creative design & marketing agency] focused on creating bespoke and interactive web experiences for aspiring and established brands and enterprises.
-			button(class="group bg-transparent hover:bg-black text-black hover:text-white border-2 border-black hover:border-transparent px-6 py-2 rounded-xl flex items-center gap-2 pointer-events-auto w-fit transition-all duration-300" @click="navigateTo('/contact')")
+			button(class="group bg-transparent hover:bg-black text-black hover:text-white border border-black hover:border-transparent px-6 py-2 rounded-xl flex items-center gap-2 pointer-events-auto w-fit transition-all duration-300" @click="navigateTo('/contact')")
 				p(class="capitalize") Contact us
 				svg-arrow(class="h-6 w-0 opacity-0 -translate-x-2 overflow-hidden transition-all duration-300 group-hover:w-6 group-hover:opacity-100 group-hover:translate-x-0")
 
@@ -78,6 +78,36 @@ div
 						p(class="text-brand-accent") Our Agency
 						h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") Stained Fruit
 					p(class="text-zinc-500") Stained Fruit is a creative agency specializing in helping brands stand out in the digital landscape. Our multidisciplinary team combines design, strategy, and marketing expertise to create unique web experiences, compelling brand identities, and innovative campaigns for both startups and established businesses. #[br] #[br] We value close collaboration with every client, prioritizing open communication and a shared vision throughout the project. Our services span website and UI design, brand development, digital marketing, and content creation, all tailored to drive real results. #[br] #[br] What sets us apart is our dedication to creativity, forward-thinking solutions, and a relentless pursuit of excellence. We embrace new technologies and trends to ensure our clients stay ahead. At Stained Fruit, we don’t just deliver creative services—we forge genuine partnerships for growth and success.
+
+	section#services(class="py-20 lg:py-32")
+		.services-container(class="px-4 lg:px-16 flex flex-col gap-32 lg:gap-40")
+			.heading(class="flex flex-col gap-4")
+				p(class="text-brand-accent") What we do best
+				h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") Our Services
+			div(class="flex flex-col gap-24 lg:gap-40")
+				.services-grid(v-for="(service, idx) in services" :key="idx" class="grid grid-cols-1 lg:grid-cols-2 gap-8")
+					.services-heading(class="flex flex-col gap-8")
+						.heading(class="flex flex-col gap-2 lg:sticky top-40")
+							h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") {{ service.title }}
+					.services-content(class="flex flex-col gap-8")
+						.photo(class="aspect-video overflow-hidden bg-gray-100 rounded-lg")
+							NuxtImg(:src="service.image" :alt="service.title" class="w-full h-full object-cover object-center" sizes="sm:400px md:800px lg:1200px xl:1600px" quality="65" format="webp")
+						p(class="text-zinc-500 whitespace-pre-line") {{ service.description }}
+						button(class="group bg-transparent hover:bg-black text-zinc-600 hover:text-white border border-zinc-500 hover:border-transparent px-6 py-2 rounded-xl flex items-center gap-2 pointer-events-auto w-fit transition-all duration-300" @click="navigateTo(service.button.path)")
+							p(class="capitalize") {{ service.button.title }}
+							svg-arrow(class="h-6 w-0 opacity-0 -translate-x-2 overflow-hidden transition-all duration-300 group-hover:w-6 group-hover:opacity-100 group-hover:translate-x-0")
+				.others-grid(class="grid grid-cols-1 lg:grid-cols-2 gap-8")
+					.services-heading(class="flex flex-col gap-8")
+						.heading(class="flex flex-col gap-2 lg:sticky top-40")
+							h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") Other Services
+					.services-content(class="flex flex-col gap-8")
+						.photo(class="aspect-video overflow-hidden bg-gray-100 rounded-lg")
+							NuxtImg(src="/services/automation.jpg" alt="AI Automation" class="w-full h-full object-cover object-center" sizes="sm:400px md:800px lg:1200px xl:1600px" quality="65" format="webp")
+						ul(class="flex flex-col gap-2 *:py-4 *:px-4 text-xl lg:text-3xl font-outfit tracking-tight capitalize *:border-b *:border-zinc-200")
+							li AI Automation
+							li Email Marketing
+							li Content Creation
+							li Digital Analytics
 
 	section#billboard(class="h-[60vh] lg:h-screen overflow-hidden flex items-center justify-center")
 		.billboard-container(class="flex flex-col gap-6 lg:gap-8 rotate-12")
@@ -99,6 +129,11 @@ div
 						.author-name(class="flex flex-col gap-1")
 							p(class="font-medium") {{ review.author }}
 							p(class="text-sm text-zinc-400") {{ review.position }} at {{ review.company }}
+
+	section#notice(class="lg:px-16")
+		.notice-container(class="px-8 lg:px-20 py-20 lg:py-28 bg-[#232323] lg:rounded-lg flex items-center")
+			h2(class="font-outfit text-3xl lg:text-5xl lg:font-light leading-snug lg:leading-[70px] tracking-tight capitalize text-white") A Balance of Finance #[br] and Creative to Drive #[br] Performance#[span(class="font-bold text-brand-yellow") .]
+			
 
 	section#faq(class="py-8 lg:py-24")
 		.faq-container(class="px-4 lg:px-16")
