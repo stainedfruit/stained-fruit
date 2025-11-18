@@ -52,7 +52,46 @@ export const reviews = [
 
 export const services = [
 	{
-		title: 'Web Development',
+		title: 'Marketing Research and Strategy',
+		image: '/services/mark.jpg',
+		description: `Understanding your market, audience, and competitive landscape is the foundation of every successful campaign. At Stained Fruit, we conduct comprehensive marketing research and develop strategic frameworks that guide your brand toward sustainable growth and market leadership.
+		
+		Our research and strategy services include market analysis and competitive intelligence, consumer behavior studies and audience segmentation, brand positioning and messaging strategy, customer journey mapping, pricing strategy and market entry planning, and data-driven insights and recommendations.
+		
+		We dive deep into your industry, analyze trends, and identify opportunities that others miss. Through rigorous research methodologies and strategic thinking, we provide you with actionable insights that inform every marketing decision and ensure your brand stays ahead of the curve.`,
+		button: {
+			title: 'Marketing Research and Strategy',
+			path: '#'
+		}
+	},
+	{
+		title: 'Branding',
+		image: '/services/branding.jpg',
+		description: `Your brand is the emotional connection between your business and your audience. At Stained Fruit, we transform your vision into a compelling brand identity that captures hearts, minds, and market share through strategic design and authentic storytelling.
+		
+		Our branding services encompass comprehensive brand strategy and positioning, logo design and visual identity systems, brand guidelines and style documentation, typography and color palette development, packaging and print design, brand voice and messaging frameworks, and brand activation across all touchpoints.
+		
+		We work as an extension of your team to understand your unique value proposition, market position, and long-term goals. Through collaborative workshops and iterative design processes, we create brands that not only look exceptional but resonate deeply with your target audience and drive meaningful engagement.`,
+		button: {
+			title: 'Branding',
+			path: '#'
+		}
+	},
+	{
+		title: 'Photography and Videography',
+		image: '/services/videography.gif',
+		description: `Visual storytelling is one of the most powerful ways to connect with your audience and showcase your brand's personality. At Stained Fruit, we create stunning photography and videography that captures your essence, tells your story, and elevates your brand presence across all platforms.
+		
+		Our photography and videography services include professional product photography and lifestyle shoots, brand photography and corporate headshots, event coverage and documentary-style content, commercial video production and brand films, social media content creation and short-form videos, drone photography and aerial videography, and post-production editing and color grading.
+		
+		We combine technical expertise with creative vision to produce visuals that stand out in crowded feeds and leave lasting impressions. Whether you need content for your website, social media, advertising campaigns, or brand documentation, we deliver high-quality visuals that align with your brand identity and marketing objectives.`,
+		button: {
+			title: 'Photography and Videography',
+			path: '#'
+		}
+	},
+	{
+		title: 'Web development and management',
 		image: '/services/web-dev.jpg',
 		description: `At Stained Fruit, our web development services are designed to elevate your brand and create seamless digital experiences. From bespoke website design and development to interactive web applications, we turn ideas into high-performing, visually engaging platforms.
 		
@@ -60,33 +99,7 @@ export const services = [
 		
 		We collaborate closely throughout every stage, from wireframes and prototyping to final deployment and ongoing support. Whether you're launching a new product or reinventing your digital presence, Stained Fruit delivers web solutions that are scalable, user-friendly, and future-ready.`,
 		button: {
-			title: 'Web Development',
-			path: '#'
-		}
-	},
-	{
-		title: 'Branding',
-		image: '/services/branding.jpg',
-		description: `Your brand is more than just a logo—it's the complete identity that tells your story and connects with your audience. At Stained Fruit, we craft comprehensive brand identities that resonate deeply and stand out in competitive markets.
-		
-		Our branding services encompass logo design, brand strategy and positioning, visual identity systems, brand guidelines and style guides, typography selection, color palette development, packaging design, and brand voice and messaging.
-		
-		We work closely with you to understand your values, mission, and target audience, then translate that into a cohesive brand experience across all touchpoints. From initial concept to final implementation, we ensure your brand communicates authentically and memorably.`,
-		button: {
-			title: 'Branding',
-			path: '#'
-		}
-	},
-	{
-		title: 'Digital Marketing',
-		image: '/services/marketing.jpg',
-		description: `Drive growth and engagement with strategic digital marketing campaigns that deliver measurable results. Stained Fruit combines creative excellence with data-driven strategies to help your brand reach the right audience at the right time.
-		
-		Our digital marketing services include social media strategy and management, email marketing campaigns, search engine optimization (SEO), pay-per-click (PPC) advertising, content marketing, influencer partnerships, and marketing automation.
-		
-		We analyze your market, competitors, and audience behavior to develop campaigns that not only capture attention but drive conversions. With continuous optimization and performance tracking, we ensure your marketing investment delivers maximum ROI and sustainable growth.`,
-		button: {
-			title: 'Digital Marketing',
+			title: 'Web development and management',
 			path: '#'
 		}
 	},

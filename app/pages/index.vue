@@ -78,12 +78,16 @@ div
 						p(class="text-brand-accent") Our Agency
 						h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") Stained Fruit
 					p(class="text-zinc-500") Stained Fruit is a creative agency specializing in helping brands stand out in the digital landscape. Our multidisciplinary team combines design, strategy, and marketing expertise to create unique web experiences, compelling brand identities, and innovative campaigns for both startups and established businesses. #[br] #[br] We value close collaboration with every client, prioritizing open communication and a shared vision throughout the project. Our services span website and UI design, brand development, digital marketing, and content creation, all tailored to drive real results. #[br] #[br] What sets us apart is our dedication to creativity, forward-thinking solutions, and a relentless pursuit of excellence. We embrace new technologies and trends to ensure our clients stay ahead. At Stained Fruit, we don’t just deliver creative services—we forge genuine partnerships for growth and success.
+	
+	section#title-card(class="lg:px-16")
+		.card-container(class="px-8 lg:px-20 py-20 lg:py-32 bg-[#232323] lg:rounded-lg flex items-center justify-center")
+			.heading(class="flex flex-col gap-4 text-center")
+				p(class="text-brand-accent") What we do best
+				h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize text-white") Our Services
+				p(class="text-zinc-400 w-full lg:w-1/2 mx-auto") Explore our comprehensive range of services—spanning marketing research, branding, creative content production, and web development—designed to elevate your brand and drive business growth.
 
 	section#services(class="py-20 lg:py-32")
 		.services-container(class="px-4 lg:px-16 flex flex-col gap-32 lg:gap-40")
-			.heading(class="flex flex-col gap-4")
-				p(class="text-brand-accent") What we do best
-				h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") Our Services
 			div(class="flex flex-col gap-24 lg:gap-40")
 				.services-grid(v-for="(service, idx) in services" :key="idx" class="grid grid-cols-1 lg:grid-cols-2 gap-8")
 					.services-heading(class="flex flex-col gap-8")
