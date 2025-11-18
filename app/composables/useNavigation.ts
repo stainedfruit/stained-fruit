@@ -13,16 +13,20 @@ export default function () {
 			href: "/services",
 			children: [
 				{
-					name: "Website Development",
-					href: "/services/website-development",
+					name: "Marketing Research and Strategy",
+					href: "/services/marketing-research-and-strategy",
 				},
 				{
 					name: "Branding",
 					href: "/services/branding",
 				},
 				{
-					name: "Marketing",
-					href: "/services/marketing",
+					name: "Photography and Videography",
+					href: "/services/photography-and-videography",
+				},
+				{
+					name: "Web development and management",
+					href: "/services/web-development-and-management",
 				},
 			]
 		},
