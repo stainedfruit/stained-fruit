@@ -95,7 +95,7 @@ div
 							h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") {{ service.title }}
 					.services-content(class="flex flex-col gap-8")
 						.photo(class="aspect-video overflow-hidden bg-gray-100 rounded-lg")
-							NuxtImg(:src="service.image" :alt="service.title" class="w-full h-full object-cover object-center" sizes="sm:400px md:800px lg:1200px xl:1600px" quality="65" format="webp")
+							NuxtImg(:src="service.image" :alt="service.title" class="w-full h-full object-cover object-center" sizes="sm:400px md:800px lg:1200px xl:1600px" quality="65")
 						p(class="text-zinc-500 whitespace-pre-line") {{ service.description }}
 						button(class="group bg-transparent hover:bg-black text-zinc-600 hover:text-white border border-zinc-500 hover:border-transparent px-6 py-2 rounded-xl flex items-center gap-2 pointer-events-auto w-fit transition-all duration-300" @click="navigateTo(service.button.path)")
 							p(class="capitalize") {{ service.button.title }}

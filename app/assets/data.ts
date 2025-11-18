@@ -61,7 +61,7 @@ export const services = [
 		We dive deep into your industry, analyze trends, and identify opportunities that others miss. Through rigorous research methodologies and strategic thinking, we provide you with actionable insights that inform every marketing decision and ensure your brand stays ahead of the curve.`,
 		button: {
 			title: 'Marketing Research and Strategy',
-			path: '#'
+			path: '/services/marketing-research-and-strategy'
 		}
 	},
 	{
@@ -74,7 +74,7 @@ export const services = [
 		We work as an extension of your team to understand your unique value proposition, market position, and long-term goals. Through collaborative workshops and iterative design processes, we create brands that not only look exceptional but resonate deeply with your target audience and drive meaningful engagement.`,
 		button: {
 			title: 'Branding',
-			path: '#'
+			path: '/services/branding'
 		}
 	},
 	{
@@ -87,7 +87,7 @@ export const services = [
 		We combine technical expertise with creative vision to produce visuals that stand out in crowded feeds and leave lasting impressions. Whether you need content for your website, social media, advertising campaigns, or brand documentation, we deliver high-quality visuals that align with your brand identity and marketing objectives.`,
 		button: {
 			title: 'Photography and Videography',
-			path: '#'
+			path: '/services/photography-and-videography'
 		}
 	},
 	{
@@ -100,7 +100,7 @@ export const services = [
 		We collaborate closely throughout every stage, from wireframes and prototyping to final deployment and ongoing support. Whether you're launching a new product or reinventing your digital presence, Stained Fruit delivers web solutions that are scalable, user-friendly, and future-ready.`,
 		button: {
 			title: 'Web development and management',
-			path: '#'
+			path: '/services/web-development-and-management'
 		}
 	},
 ]
