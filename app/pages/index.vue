@@ -69,24 +69,24 @@ onMounted(() => {
 
 <template lang="pug">
 div
-	section#hero(ref="canvas" class="relative isolate h-screen bg-gray-100 flex flex-col items-center justify-center gap-8 overflow-hidden")
+	section#hero(ref="canvas" :class="['relative h-screen flex flex-col items-center justify-center gap-8 overflow-hidden', {'bg-gray-100': !heroImage }]")
 		.wrapper(v-if="heroImage" class="absolute inset-0 -z-10 after:content-[''] after:absolute after:inset-0 after:z-10 after:bg-black/20 overflow-hidden")
 			NuxtImg(:src="heroImage" alt="Hero" class="w-full h-full object-cover object-center transition-opacity duration-500" sizes="sm:400px md:800px lg:1280px" quality="65")
-		.buttons(class="absolute w-full bottom-8 left-1/2 -translate-x-1/2 flex justify-center flex-wrap gap-6 lg:gap-4 *:hover:text-white")
+		.buttons(class="absolute w-full top-20 lg:top-16 left-1/2 -translate-x-1/2 z-50 flex justify-center flex-wrap gap-6 lg:gap-4 *:hover:text-white *:text-sm *:lg:text-base")
 			button(@click="navigateTo('/services/marketing-research-and-strategy')" @mouseenter="setHeroImage('/services/mark.jpg')" @mouseleave="setHeroImage('')")
-				p(class="capitalize") Marketing Research and Strategy
+				p(class="capitalize") Marketing
 			button(@click="navigateTo('/services/branding')" @mouseenter="setHeroImage('/services/branding.jpg')" @mouseleave="setHeroImage('')")
 				p(class="capitalize") Branding
 			button(@click="navigateTo('/services/photography-and-videography')" @mouseenter="setHeroImage('/services/videography.gif')" @mouseleave="setHeroImage('')")
-				p(class="capitalize") Photography and Videography
+				p(class="capitalize") Photography
 			button(@click="navigateTo('/services/web-development-and-management')" @mouseenter="setHeroImage('/services/web-dev.jpg')" @mouseleave="setHeroImage('')")
 				p(class="capitalize") Web Development
 		//- .quote(class="absolute z-10 bottom-0 left-0 w-full py-2 backdrop-blur-sm pointer-events-none")
 			NuxtMarquee(:autofill="true" direction="right" :speed="10")
 				p(v-for="i in 3" :key="i" class="me-[400px] font-outfit font-light text-2xl h-11") Driving businesses into market leaders
-		.content(:class="['absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 px-4 pointer-events-none', {'text-white': heroImage}]")
+		.content(:class="['absolute inset-0 z-10 flex flex-col items-center justify-end py-20 gap-8 px-4 pointer-events-none', {'text-white': heroImage}]")
 			h1(class="font-outfit text-2xl lg:text-5xl leading-snug tracking-tighter text-center font-extralight lowercase") The Leading #[span(class="font-bold animated-gradient") Creative Design, Photography #[br] & Marketing] Growth Agency
-			p(:class="['w-full lg:w-1/2 mx-auto text-center text-sm lg:text-base', {'text-zinc-600': !heroImage, 'text-white': heroImage}]") Empowering brands and businesses as a #[span(:class="['font-medium', {'text-black': !heroImage, 'text-white': heroImage}]") leading creative design, photography, and marketing growth agency], crafting custom digital and interactive experiences.
+			//- p(:class="['w-full lg:w-1/2 mx-auto text-center text-sm lg:text-base', {'text-zinc-600': !heroImage, 'text-white': heroImage}]") Empowering brands and businesses as a #[span(:class="['font-medium', {'text-black': !heroImage, 'text-white': heroImage}]") leading creative design, photography, and marketing growth agency], crafting custom digital and interactive experiences.
 			//- button(class="group bg-transparent hover:bg-black text-black hover:text-white border border-black hover:border-transparent px-6 py-2 rounded-xl flex items-center gap-2 pointer-events-auto w-fit transition-all duration-300" @click="navigateTo('/contact')")
 				p(class="capitalize") Contact us
 				svg-arrow(class="h-6 w-0 opacity-0 -translate-x-2 overflow-hidden transition-all duration-300 group-hover:w-6 group-hover:opacity-100 group-hover:translate-x-0")
