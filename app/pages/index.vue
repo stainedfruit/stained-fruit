@@ -72,7 +72,7 @@ div
 	section#hero(ref="canvas" :class="['relative h-screen flex flex-col items-center justify-center gap-8 overflow-hidden', {'bg-gray-100': !heroImage }]")
 		.wrapper(v-if="heroImage" class="absolute inset-0 -z-10 after:content-[''] after:absolute after:inset-0 after:z-10 after:bg-black/20 overflow-hidden")
 			NuxtImg(:src="heroImage" alt="Hero" class="w-full h-full object-cover object-center transition-opacity duration-500" sizes="sm:400px md:800px lg:1280px" quality="65")
-		.buttons(class="absolute max-lg:w-full top-40 lg:top-16 lg:left-1/2 lg:-translate-x-1/2 z-10 lg:z-[51] flex flex-col lg:flex-row justify-center items-start flex-wrap gap-3 lg:gap-4 *:hover:text-white *:text-lg *:lg:text-base px-4 lg:px-0 *:uppercase *:lg:capitalize *:font-medium")
+		.buttons(class="absolute max-lg:w-full top-40 lg:top-16 lg:left-1/2 lg:-translate-x-1/2 z-10 flex flex-col lg:flex-row justify-center items-start flex-wrap gap-3 lg:gap-4 *:hover:text-white *:text-lg *:lg:text-base px-4 lg:px-0 *:uppercase *:lg:capitalize *:font-medium")
 			button(@click="navigateTo('/services/marketing-research-and-strategy')" @mouseenter="setHeroImage('/services/mark.jpg')" @mouseleave="setHeroImage('')")
 				p Marketing
 			button(@click="navigateTo('/services/branding')" @mouseenter="setHeroImage('/services/branding.jpg')" @mouseleave="setHeroImage('')")
