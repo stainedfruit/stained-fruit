@@ -175,14 +175,14 @@ watch(() => props.show, (newValue) => {
 
 <template lang="pug">
 div
-	nav(ref="menu" class="fixed top-0 right-0 z-20 bg-[#f6f3eb] backdrop-blur-lg w-full h-dvh px-4 lg:px-16 py-20 flex items-end" v-if="isVisible")
+	nav(ref="menu" class="fixed top-0 right-0 z-40 bg-[#f6f3eb] backdrop-blur-lg w-full h-dvh px-4 lg:px-16 py-20 flex items-end" v-if="isVisible")
 		div(class="w-full relative")
 			//- Back button
 			button(ref="backButton" @click="showMain" class="absolute top-0 left-0 mb-8 text-lg lg:text-xl font-manrope uppercase tracking-tight hover:text-brand-accent duration-300 flex items-center gap-2 opacity-0" v-if="currentView === 'children'")
 				span ← Back
 			
 			//- Main menu
-			ul(class="*:tracking-tight uppercase font-light space-y-4 text-6xl lg:text-7xl pt-12 font-manrope" v-if="currentView === 'main'")
+			ul(class="*:tracking-tight uppercase font-light space-y-4 text-5xl lg:text-7xl pt-12 font-manrope" v-if="currentView === 'main'")
 				li(ref="mainList" v-for="(item, index) in nav" :key="index")
 					span(v-if="item.children && item.children.length > 0" @click="handleItemClick(item)" class="cursor-pointer hover:text-brand-accent duration-300") {{ item.name }}
 					NuxtLink(v-else :to="item.href" exactActiveClass='active' @click="handleItemClick(item)" class="hover:text-brand-accent duration-300") {{ item.name }}

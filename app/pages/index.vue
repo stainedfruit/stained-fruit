@@ -26,16 +26,16 @@ const setHeroImage = (image: string) => {
 }
 
 onMounted(() => {
-	// simulation = new WebGLFluidEnhanced(canvas.value as HTMLElement)
-	// simulation.setConfig({
-	// 	transparent: true,
-	// 	colorPalette: ['#f1da68', '#f3e189', '#efd04c', '#f6e8a5', '#ecc64a'],
-	// 	densityDissipation: 1,
-	// 	velocityDissipation: 0,
-	// 	pressure: 0.7,
-	// 	curl: 5,
-	// })
-	// simulation.start()
+	simulation = new WebGLFluidEnhanced(canvas.value as HTMLElement)
+	simulation.setConfig({
+		transparent: true,
+		colorPalette: ['#f1da68', '#f3e189', '#efd04c', '#f6e8a5', '#ecc64a'],
+		densityDissipation: 1,
+		velocityDissipation: 0,
+		pressure: 0.7,
+		curl: 5,
+	})
+	simulation.start()
 
 	cardsRows.value.forEach((row, idx) => {
 		if (idx % 2 === 0) {
@@ -62,9 +62,9 @@ onMounted(() => {
 	})
 })
 
-// onBeforeUnmount(() => {
-// 	if (simulation) simulation.stop()
-// })
+onBeforeUnmount(() => {
+	if (simulation) simulation.stop()
+})
 </script>
 
 <template lang="pug">
@@ -72,15 +72,15 @@ div
 	section#hero(ref="canvas" :class="['relative h-screen flex flex-col items-center justify-center gap-8 overflow-hidden', {'bg-gray-100': !heroImage }]")
 		.wrapper(v-if="heroImage" class="absolute inset-0 -z-10 after:content-[''] after:absolute after:inset-0 after:z-10 after:bg-black/20 overflow-hidden")
 			NuxtImg(:src="heroImage" alt="Hero" class="w-full h-full object-cover object-center transition-opacity duration-500" sizes="sm:400px md:800px lg:1280px" quality="65")
-		.buttons(class="absolute w-full top-20 lg:top-16 left-1/2 -translate-x-1/2 z-50 flex justify-center flex-wrap gap-6 lg:gap-4 *:hover:text-white *:text-sm *:lg:text-base")
+		.buttons(class="absolute w-full top-40 lg:top-16 lg:left-1/2 lg:-translate-x-1/2 z-10 lg:z-[51] flex flex-col lg:flex-row justify-center items-start flex-wrap gap-3 lg:gap-4 *:hover:text-white *:text-lg *:lg:text-base px-4 lg:px-0 *:uppercase *:lg:capitalize *:font-medium")
 			button(@click="navigateTo('/services/marketing-research-and-strategy')" @mouseenter="setHeroImage('/services/mark.jpg')" @mouseleave="setHeroImage('')")
-				p(class="capitalize") Marketing
+				p Marketing
 			button(@click="navigateTo('/services/branding')" @mouseenter="setHeroImage('/services/branding.jpg')" @mouseleave="setHeroImage('')")
-				p(class="capitalize") Branding
+				p Branding
 			button(@click="navigateTo('/services/photography-and-videography')" @mouseenter="setHeroImage('/services/videography.gif')" @mouseleave="setHeroImage('')")
-				p(class="capitalize") Photography
+				p Photography
 			button(@click="navigateTo('/services/web-development-and-management')" @mouseenter="setHeroImage('/services/web-dev.jpg')" @mouseleave="setHeroImage('')")
-				p(class="capitalize") Web Development
+				p Web Development
 		//- .quote(class="absolute z-10 bottom-0 left-0 w-full py-2 backdrop-blur-sm pointer-events-none")
 			NuxtMarquee(:autofill="true" direction="right" :speed="10")
 				p(v-for="i in 3" :key="i" class="me-[400px] font-outfit font-light text-2xl h-11") Driving businesses into market leaders

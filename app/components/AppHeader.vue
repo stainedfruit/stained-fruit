@@ -8,7 +8,7 @@ defineProps({
 </script>
 
 <template lang="pug">
-header(:class="['py-6 absolute top-0 left-0 w-full z-10 overflow-hidden', { 'hidden lg:block': $route.path === '/' }]")
+header(class="py-6 absolute top-0 left-0 w-full z-50 overflow-hidden")
 	div(class="flex px-4 md:px-16")
 		.logo(class="cursor-pointer" @click="navigateTo('/')")
 			svg-logo(class="size-24")
