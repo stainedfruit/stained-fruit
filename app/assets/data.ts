@@ -157,15 +157,11 @@ export const footer_links = [
 		links: [
 			{
 				title: 'Instagram',
-				href: 'https://www.instagram.com/stainedfruit/'
-			},
-			{
-				title: 'Twitter',
-				href: 'https://x.com/stainedfruit'
+				href: 'https://www.instagram.com/stainedfruit_/'
 			},
 			{
 				title: 'LinkedIn',
-				href: 'https://www.linkedin.com/company/stainedfruit/'
+				href: 'https://www.linkedin.com/company/stainedfruit-marketing/'
 			},
 		]
 	},

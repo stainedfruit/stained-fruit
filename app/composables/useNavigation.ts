@@ -28,6 +28,10 @@ export default function () {
 					name: "Web development and management",
 					href: "/services/web-development-and-management",
 				},
+				{
+					name: "AI Integration",
+					href: "/services/ai",
+				},
 			]
 		},
 		{
