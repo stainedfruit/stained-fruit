@@ -107,48 +107,27 @@ export const services = [
 
 export const footer_links = [
 	{
-		title: 'Resources',
-		links: [
-			{
-				title: 'Privacy Policy',
-				href: '/privacy-policy'
-			},
-			{
-				title: 'Terms of Use',
-				href: '/terms'
-			}
-		]
-	},
-	{
 		title: 'Services',
 		links: [
 			{
-				title: 'Website Development',
-				href: '/#'
+				title: 'Marketing',
+				href: '/services/marketing-research-and-strategy'
 			},
 			{
 				title: 'Branding',
-				href: '/#'
+				href: '/services/branding'
 			},
 			{
-				title: 'AI Automation',
-				href: '/#'
+				title: 'Photography',
+				href: '/services/photography-and-videography'
 			},
 			{
-				title: 'Email Marketing',
-				href: '/#'
+				title: 'Web Development',
+				href: '/services/web-development-and-management'
 			},
 			{
-				title: 'Digital Analytics',
-				href: '/#'
-			},
-			{
-				title: 'Social Media',
-				href: '/#'
-			},
-			{
-				title: 'Content Creation',
-				href: '/#'
+				title: 'AI Integration',
+				href: '/services/ai'
 			},
 		]
 	},

@@ -15,16 +15,16 @@ footer(class="py-20 bg-gray-100 flex flex-col gap-12 lg:gap-32 selection:!bg-bla
 			p 4 Kurt Rd, Salem #[br] New Hampshire, Massachusetts
 			.contact-info(class="flex flex-col")
 				NuxtLink(to="mailto:hello@stainedfruit.com" class="hover:underline duration-300") hello@stainedfruit.com
-				NuxtLink(to="tel:+16179590984" class="hover:underline duration-300") +1 (617) 959-0984
+				NuxtLink(to="tel:+19782194899" class="hover:underline duration-300") (978) 219-4899
 	Accordion(:accordion-items="footer_links" class="block lg:hidden" reason="links")
 	.footer-container(class="hidden lg:block px-4 lg:px-16 text-white/")
 		.footer-grid(class="flex justify-between")
-			.column(class="flex flex-col gap-8")
+			.column(class="flex flex-col gap-4")
 				svg-logo(class="size-32")
 				.address 4 Kurt Rd, Salem #[br] New Hampshire, Massachusetts
 				.contact-info(class="flex flex-col gap-1")
 					NuxtLink(to="mailto:hello@stainedfruit.com" class="hover:underline duration-300") hello@stainedfruit.com
-					NuxtLink(to="tel:+16179590984" class="hover:underline duration-300") +1 (617) 959-0984
+					NuxtLink(to="tel:+19782194899" class="hover:underline duration-300") (978) 219-4899
 			.column(class="flex flex-col gap-6")
 				h2(class="text-sm font-medium") Company
 				ul(class="text-zinc-500 flex flex-col gap-2")
@@ -33,14 +33,12 @@ footer(class="py-20 bg-gray-100 flex flex-col gap-12 lg:gap-32 selection:!bg-bla
 					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Contact Us]
 			.column(class="flex flex-col gap-6")
 				h2(class="text-sm font-medium") Services
-				ul(class="text-zinc-500 flex flex-wrap lg:h-[140px] flex-col gap-y-2 gap-x-20")
-					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Web Development]
-					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Branding]
-					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") AI Automation]
-					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Email Marketing]
-					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Digital Analytics]
-					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Social Media]
-					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Content Creation]
+				ul(class="text-zinc-500 flex flex-wrap lg:h-[100px] flex-col gap-y-2 gap-x-20")
+					li #[NuxtLink(to="/services/marketing-research-and-strategy" class="hover:underline hover:text-black duration-300") Marketing]
+					li #[NuxtLink(to="/services/branding" class="hover:underline hover:text-black duration-300") Branding]
+					li #[NuxtLink(to="/services/photography-and-videography" class="hover:underline hover:text-black duration-300") Photography]
+					li #[NuxtLink(to="/services/web-development-and-management" class="hover:underline hover:text-black duration-300") Web Development]
+					li #[NuxtLink(to="/services/ai" class="hover:underline hover:text-black duration-300") AI Integration]
 			.column(class="flex flex-col gap-6")
 				h2(class="text-sm font-medium") Socials
 				ul(class="text-zinc-500 flex flex-col gap-2")
@@ -48,7 +46,4 @@ footer(class="py-20 bg-gray-100 flex flex-col gap-12 lg:gap-32 selection:!bg-bla
 					li #[NuxtLink(to="https://www.linkedin.com/company/stainedfruit-marketing/" class="hover:underline hover:text-black duration-300") LinkedIn]
 	.subfooter-container(class="px-4 lg:px-16 text-white flex")
 		.copyright(class="text-zinc-500 text-sm me-auto") © 2025, Stained Fruit LLC
-		ul(class="hidden lg:flex text-zinc-500 text-sm flex-wrap gap-2")
-			li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Privacy Policy]
-			li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Terms of Service]
 </template>
