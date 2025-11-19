@@ -81,6 +81,8 @@ div
 				p Photography
 			button(@click="navigateTo('/services/web-development-and-management')" @mouseenter="setHeroImage('/services/web-dev.jpg')" @mouseleave="setHeroImage('')")
 				p Web Development
+			button(@click="navigateTo('/services/ai')" @mouseenter="setHeroImage('/services/ai.jpg')" @mouseleave="setHeroImage('')")
+				p AI Integration
 		//- .quote(class="absolute z-10 bottom-0 left-0 w-full py-2 backdrop-blur-sm pointer-events-none")
 			NuxtMarquee(:autofill="true" direction="right" :speed="10")
 				p(v-for="i in 3" :key="i" class="me-[400px] font-outfit font-light text-2xl h-11") Driving businesses into market leaders

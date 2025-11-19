@@ -37,10 +37,10 @@ useHead({
 <template lang="pug">
 div(v-if="service")
 	section#hero(class="relative min-h-[80vh] lg:min-h-[80vh] flex items-end lg:items-center overflow-hidden isolate")
-		.wrapper(class="absolute inset-0 -z-10 after:content-[''] after:absolute after:inset-0 after:z-10 after:bg-black/30 overflow-hidden")
+		.wrapper(class="absolute inset-0 -z-10 after:content-[''] after:absolute after:inset-0 after:z-10 after:bg-black/80 overflow-hidden")
 			NuxtImg(:src="service.image" :alt="service.title" class="w-full h-full object-cover object-center" sizes="sm:400px lg:800px lg:1200px xl:1600px" quality="65")
 		.hero-content(class="px-4 lg:px-16 py-20 lg:py-32 flex flex-col gap-8 text-white")
-			.breadcrumb(class="flex items-center gap-2 text-sm")
+			//- .breadcrumb(class="flex items-center gap-2 text-sm")
 				NuxtLink(to="/" class="hover:text-brand-yellow transition-colors") Home
 				span /
 				NuxtLink(to="/#services" class="hover:text-brand-yellow transition-colors") Services
