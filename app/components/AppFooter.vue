@@ -25,12 +25,12 @@ footer(class="py-20 bg-gray-100 flex flex-col gap-12 lg:gap-32 selection:!bg-bla
 				.contact-info(class="flex flex-col gap-1")
 					NuxtLink(to="mailto:hello@stainedfruit.com" class="hover:underline duration-300") hello@stainedfruit.com
 					NuxtLink(to="tel:+19782194899" class="hover:underline duration-300") (978) 219-4899
+				.copyright(class="text-zinc-500 text-sm me-auto") © 2025, Stained Fruit LLC
 			.column(class="flex flex-col gap-6")
 				h2(class="text-sm font-medium") Company
 				ul(class="text-zinc-500 flex flex-col gap-2")
-					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Case Studies]
-					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") About Us]
-					li #[NuxtLink(to="/" class="hover:underline hover:text-black duration-300") Contact Us]
+					li #[NuxtLink(to="/about" class="hover:underline hover:text-black duration-300") About]
+					li #[NuxtLink(to="/contact" class="hover:underline hover:text-black duration-300") Contact]
 			.column(class="flex flex-col gap-6")
 				h2(class="text-sm font-medium") Services
 				ul(class="text-zinc-500 flex flex-wrap lg:h-[100px] flex-col gap-y-2 gap-x-20")
@@ -44,6 +44,6 @@ footer(class="py-20 bg-gray-100 flex flex-col gap-12 lg:gap-32 selection:!bg-bla
 				ul(class="text-zinc-500 flex flex-col gap-2")
 					li #[NuxtLink(to="https://www.instagram.com/stainedfruit_" class="hover:underline hover:text-black duration-300") Instagram]
 					li #[NuxtLink(to="https://www.linkedin.com/company/stainedfruit-marketing/" class="hover:underline hover:text-black duration-300") LinkedIn]
-	.subfooter-container(class="px-4 lg:px-16 text-white flex")
+	.subfooter-container(class="px-4 lg:px-16 text-white lg:hidden")
 		.copyright(class="text-zinc-500 text-sm me-auto") © 2025, Stained Fruit LLC
 </template>
