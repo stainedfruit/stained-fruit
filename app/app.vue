@@ -46,7 +46,7 @@ const toggleShow = () => {
 
 <template lang="pug">
 .body-outlet(class="flex flex-col min-h-screen")
-	app-header(@toggle-show="toggleShow" :show="show" v-if="$route.path !== '/'")
+	app-header(@toggle-show="toggleShow" :show="show")
 	Navigation(:show="show" @toggle-show="toggleShow")
 	main(class="grow")
 		NuxtPage
