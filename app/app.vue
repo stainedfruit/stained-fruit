@@ -50,5 +50,5 @@ const toggleShow = () => {
 	Navigation(:show="show" @toggle-show="toggleShow")
 	main(class="grow")
 		NuxtPage
-	app-footer
+	app-footer(v-if="$route.path !== '/'")
 </template>
