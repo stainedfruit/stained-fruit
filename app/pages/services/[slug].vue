@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { services } from '~/assets/data'
+const { $gsap, $ScrollTrigger } = useNuxtApp() as any
+
 const settings = useSettings()
 const route = useRoute()
+const overlayWrapper = ref<HTMLElement | null>(null)
+let scrollTrigger: any = null
 
 const createSlug = (title: string): string => {
 	return title
@@ -32,14 +36,39 @@ useHead({
 		},
 	],
 })
+
+onMounted(() => {
+	if (overlayWrapper.value) {
+		scrollTrigger = $gsap.fromTo(overlayWrapper.value,
+			{
+				'--overlay-opacity': 0.4
+			},
+			{
+				'--overlay-opacity': 1,
+				scrollTrigger: {
+					trigger: overlayWrapper.value,
+					start: 'top top',
+					end: 'bottom top',
+					scrub: 1,
+				}
+			}
+		)
+	}
+})
+
+onBeforeUnmount(() => {
+	if (scrollTrigger && scrollTrigger.scrollTrigger) {
+		scrollTrigger.scrollTrigger.kill()
+	}
+})
 </script>
 
 <template lang="pug">
 div(v-if="service")
-	section#hero(class="relative min-h-[80vh] lg:min-h-[80vh] flex items-end lg:items-center overflow-hidden isolate")
-		.wrapper(class="absolute inset-0 -z-10 after:content-[''] after:absolute after:inset-0 after:z-10 after:bg-black/30 overflow-hidden")
+	section#hero(class="relative min-h-[80vh] lg:min-h-[80vh] flex items-end overflow-hidden isolate")
+		.wrapper(ref="overlayWrapper" class="absolute inset-0 -z-10 after:content-[''] after:absolute after:inset-0 after:z-10 after:bg-black overflow-hidden [&:after]:opacity-[var(--overlay-opacity)]")
 			NuxtImg(:src="service.image" :alt="service.title" class="w-full h-full object-cover object-center" sizes="sm:400px lg:800px lg:1200px xl:1600px" quality="65")
-		.hero-content(class="px-4 lg:px-16 py-20 lg:py-32 flex flex-col gap-8 text-white")
+		.hero-content(class="px-4 lg:px-16 py-20 lg:py-20 flex flex-col gap-8 text-white")
 			//- .breadcrumb(class="flex items-center gap-2 text-sm")
 				NuxtLink(to="/" class="hover:text-brand-yellow transition-colors") Home
 				span /
