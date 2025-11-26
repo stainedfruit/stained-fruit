@@ -88,4 +88,12 @@ div(v-if="service")
 				.service-image(class="lg:sticky lg:top-40 h-fit")
 					//- .photo(class="aspect-video overflow-hidden bg-gray-100 rounded-lg")
 						NuxtImg(:src="service.image" :alt="service.title" class="w-full h-full object-cover object-center" sizes="sm:400px md:800px lg:1200px xl:1600px" quality="80")
+	
+	section#gallery(v-if="service.gallery && service.gallery.length > 0" class="py-20 lg:py-32")
+		.gallery-container(class="px-4 lg:px-16")
+			.gallery-grid(class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6")
+				.gallery-item(v-for="(image, idx) in service.gallery" :key="idx" class="aspect-square overflow-hidden rounded-lg bg-gray-100 hover:scale-105 transition-transform duration-300")
+					NuxtImg(:src="`/${image}`" :alt="`${service.title} - Gallery image ${idx + 1}`" class="w-full h-full object-cover object-center" sizes="sm:400px md:600px lg:800px" quality="80")
+		
+	
 </template>

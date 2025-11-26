@@ -88,7 +88,8 @@ export const services = [
 		button: {
 			title: 'Photography and Videography',
 			path: '/services/photography-and-videography'
-		}
+		},
+		gallery: ['/gallery/photography/0.jpeg', 'gallery/photography/1.jpeg', 'gallery/photography/2.jpeg', 'gallery/photography/3.jpeg', 'gallery/photography/4.jpeg', 'gallery/photography/5.jpeg', 'gallery/photography/6.jpeg']
 	},
 	{
 		title: 'Web development and management',
