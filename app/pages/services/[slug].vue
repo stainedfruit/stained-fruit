@@ -80,14 +80,12 @@ div(v-if="service")
 				p(class="max-w-3xl") {{ service.description.split('\n')[0] }}
 
 	section#service-detail(class="py-20 lg:py-32")
-		.service-container(class="px-4 lg:px-16")
+		.service-container(class="px-4 lg:px-16 flex flex-col gap-16")
 			.service-grid(class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16")
 				.service-content(class="flex flex-col gap-8")
 					.description(class="flex flex-col gap-6")
 						p(class="text-zinc-500 whitespace-pre-line leading-relaxed") {{ service.description }}
-				.service-image(class="lg:sticky lg:top-40 h-fit")
-					//- .photo(class="aspect-video overflow-hidden bg-gray-100 rounded-lg")
-						NuxtImg(:src="service.image" :alt="service.title" class="w-full h-full object-cover object-center" sizes="sm:400px md:800px lg:1200px xl:1600px" quality="80")
+			a(v-if="service.title === 'Photography and Videography'" class="w-fit border-b border-black pb-2 uppercase tracking-[1px] text-xs" href='/StainedFruit_Elite_Brochure_LongDescriptions.pdf' target="_blank") view photography packages
 	
 	section#gallery(v-if="service.gallery && service.gallery.length > 0" class="py-20 lg:py-32")
 		.gallery-container(class="px-4 lg:px-16")
