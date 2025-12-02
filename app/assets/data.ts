@@ -104,6 +104,19 @@ export const services = [
 			path: '/services/web-development-and-management'
 		}
 	},
+	{
+		title: 'AI',
+		image: '/services/ai.jpg',
+		description: `Artificial intelligence is revolutionizing how businesses operate, engage with customers, and make decisions. At Stained Fruit, we help you harness the power of AI to automate processes, enhance user experiences, and unlock new opportunities for growth and innovation.
+		
+		Our AI integration services include custom chatbot development and conversational AI, machine learning model integration, AI-powered content generation and personalization, intelligent search and recommendation systems, predictive analytics and data insights, automated workflow optimization, and AI-enhanced customer service solutions.
+		
+		We take a strategic approach to AI implementation, ensuring that technology serves your business objectives and enhances rather than replaces the human touch. From consultation and planning to development and deployment, we guide you through every step of your AI transformation journey, delivering solutions that are practical, scalable, and aligned with your brand values.`,
+		button: {
+			title: 'AI Integration',
+			path: '/services/ai'
+		}
+	},
 ]
 
 export const footer_links = [
