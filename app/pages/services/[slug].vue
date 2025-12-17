@@ -85,7 +85,7 @@ div(v-if="service")
 				.service-content(class="flex flex-col gap-8")
 					.description(class="flex flex-col gap-6")
 						p(class="text-zinc-500 whitespace-pre-line leading-relaxed") {{ service.description }}
-			a(v-if="service.title === 'Photography and Videography'" class="w-fit border-b border-black pb-2 uppercase tracking-[1px] text-xs hover:text-brand-yellow hover:border-brand-yellow duration-300" href='/SFPV-Packages.pdf' target="_blank") view photography packages
+			NuxtLink(to="/photography/packages" class="w-fit border-b border-black pb-2 uppercase tracking-[1px] text-xs hover:text-brand-yellow hover:border-brand-yellow duration-300") view photography packages
 	
 	section#gallery(v-if="service.gallery && service.gallery.length > 0" class="py-20 lg:py-32")
 		.gallery-container(class="px-4 lg:px-16")
