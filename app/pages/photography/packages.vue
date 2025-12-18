@@ -28,7 +28,7 @@ const setActiveTab = (tabId: string) => {
 
 <template lang="pug">
 div
-	section#hero(class="relative pt-40 pb-0 lg:pt-40 lg:pb-0 flex items-center bg-brand-tan overflow-hidden")
+	section#hero(class="relative pt-40 pb-0 lg:pt-40 lg:pb-0 flex items-center bg-gray-100 overflow-hidden")
 		.hero-content(class="px-4 lg:px-16 py-20 lg:py-32 flex flex-col gap-8")
 			.breadcrumb(class="flex items-center gap-2 text-sm text-zinc-500")
 				NuxtLink(to="/" class="hover:text-black transition-colors") Home
@@ -43,7 +43,7 @@ div
 	section#packages(class="py-20 lg:py-32")
 		.packages-container(class="px-4 lg:px-16")
 			//- Tab Navigation
-			.tabs-navigation(class="flex flex-wrap gap-2 lg:gap-4 mb-12 lg:mb-16 border-b border-zinc-200 pb-4")
+			.tabs-navigation(class="flex overflow-x-auto gap-2 lg:gap-4 mb-12 lg:mb-16 border-b border-zinc-200 pb-4")
 				button(
 					v-for="tab in tabs"
 					:key="tab.id"
@@ -58,7 +58,7 @@ div
 				.tab-panel(v-show="activeTab === 'birthday'")
 					.package-section(class="max-w-4xl")
 						.package-header(class="mb-8")
-							h2(class="font-outfit text-2xl lg:text-3xl font-medium tracking-tight mb-4") FREE BIRTHDAY PHOTO SESSION
+							h2(class="font-outfit text-2xl lg:text-3xl font-medium tracking-tight mb-4") Free Birthday Photo Session
 						.package-description(class="mb-8")
 							p(class="text-zinc-600 leading-relaxed text-justify") This complimentary birthday experience is designed to bring out your personality, confidence, and energy while celebrating your special day. The session is crafted with a cinematic and stylish approach, giving you photos that feel professional, polished, and meaningful. You will receive full posing guidance, creative direction, and a personalized experience that helps you feel comfortable and confident in front of the camera.
 						
@@ -220,7 +220,7 @@ div
 				.tab-panel(v-show="activeTab === 'event'")
 					.package-section(class="max-w-4xl")
 						.package-header(class="mb-8")
-							h2(class="font-outfit text-2xl lg:text-3xl font-medium tracking-tight mb-4") EVENT PHOTOGRAPHY
+							h2(class="font-outfit text-2xl lg:text-3xl font-medium tracking-tight mb-4") Event Photography
 						.package-description(class="mb-8")
 							p(class="text-zinc-600 leading-relaxed text-justify") This package is ideal for birthdays, baby showers, corporate events, nightlife events, and family gatherings. The goal is to capture natural moments, authentic emotions, and the full atmosphere of your event. You receive a mixture of posed and candid images that highlight the environment, the people, and the celebration.
 						
@@ -263,7 +263,7 @@ div
 				.tab-panel(v-show="activeTab === 'business'")
 					.package-section(class="max-w-4xl")
 						.package-header(class="mb-8")
-							h2(class="font-outfit text-2xl lg:text-3xl font-medium tracking-tight mb-2") BUSINESS & BRANDING PHOTOGRAPHY
+							h2(class="font-outfit text-2xl lg:text-3xl font-medium tracking-tight mb-2") Business & Branding Photography
 							p(class="text-xl lg:text-2xl font-outfit text-brand-accent") Basic Portrait Package — $299
 						.package-description(class="mb-8")
 							p(class="text-zinc-600 leading-relaxed text-justify") Professional branding visuals play a major role in how customers view your business. This service includes clean, modern, and polished images that elevate your brand identity. Whether you're promoting your products, showcasing your workplace, or building a visual brand identity, this package provides a complete set of high quality images tailored to your business goals.
@@ -301,9 +301,10 @@ div
 
 						NuxtLink(to="/photography/booking-calendar/business-branding" class="inline-block bg-brand-black text-white px-8 py-3 rounded-lg font-medium hover:bg-zinc-800 transition-colors duration-300") Book Now
 
-	section#cta(class="lg:px-16 mb-20")
-		.cta-container(class="px-8 lg:px-20 py-16 lg:py-20 bg-brand-black lg:rounded-lg flex flex-col items-center justify-center text-center gap-6")
-			h2(class="font-outfit text-2xl lg:text-3xl font-medium text-white") Ready to book your session?
-			p(class="text-zinc-400 max-w-2xl") Contact us today to discuss your photography needs and let us help you capture your most important moments.
-			NuxtLink(to="/contact" class="bg-brand-yellow text-brand-black px-8 py-3 rounded-lg font-medium hover:bg-brand-accent transition-colors duration-300") Get in Touch
+	section#cta(class="mb-20")
+		.cta-container(class="px-4 lg:px-16")
+			div(class="bg-brand-black p-8 py-16 lg:py-20 rounded-lg flex flex-col items-center justify-center text-center gap-6")
+				h2(class="font-outfit text-2xl lg:text-3xl font-medium text-white") Ready to book your session?
+				p(class="text-zinc-400 max-w-2xl") Contact us today to discuss your photography needs and let us help you capture your most important moments.
+				NuxtLink(to="/contact" class="bg-brand-yellow text-brand-black px-8 py-3 rounded-lg font-medium hover:bg-brand-accent transition-colors duration-300") Get in Touch
 </template>
