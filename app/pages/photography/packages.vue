@@ -28,7 +28,7 @@ const setActiveTab = (tabId: string) => {
 
 <template lang="pug">
 div
-	section#hero(class="relative min-h-[40vh] lg:min-h-[80vh] flex items-center bg-brand-tan overflow-hidden")
+	section#hero(class="relative pt-40 pb-0 lg:pt-40 lg:pb-0 flex items-center bg-brand-tan overflow-hidden")
 		.hero-content(class="px-4 lg:px-16 py-20 lg:py-32 flex flex-col gap-8")
 			.breadcrumb(class="flex items-center gap-2 text-sm text-zinc-500")
 				NuxtLink(to="/" class="hover:text-black transition-colors") Home
@@ -81,7 +81,7 @@ div
 									span •
 									span Creativity and posing assistance provided throughout the shoot
 
-						.package-addons(class="bg-zinc-50 p-6 rounded-lg")
+						.package-addons(class="bg-zinc-50 p-6 rounded-lg mb-8")
 							h3(class="font-outfit text-lg font-semibold mb-4 uppercase tracking-wide") Optional Addons:
 							ul(class="space-y-2 text-zinc-600")
 								li(class="flex items-start gap-2")
@@ -94,6 +94,8 @@ div
 									span •
 									span Additional edited photos available for purchase
 
+						NuxtLink(to="/photography/booking-calendar/birthday-session" class="inline-block bg-brand-black text-white px-8 py-3 rounded-lg font-medium hover:bg-zinc-800 transition-colors duration-300") Book Now
+
 				//- Portrait Tab
 				.tab-panel(v-show="activeTab === 'portrait'")
 					.packages-grid(class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16")
@@ -104,7 +106,7 @@ div
 								p(class="text-xl lg:text-2xl font-outfit text-brand-accent mt-2") $299
 							.package-description(class="mb-8")
 								p(class="text-zinc-600 leading-relaxed text-justify") This package is ideal for individuals who want a clean, natural, and expressive portrait experience. Whether you're updating your profile photos, refreshing your branding, or simply capturing your personality, this session offers a simple and relaxed approach. You will receive full posing assistance and creative guidance to ensure your images look polished and confident.
-							.package-includes
+							.package-includes(class="mb-8")
 								h3(class="font-outfit text-lg font-semibold mb-4 uppercase tracking-wide") Includes:
 								ul(class="space-y-2 text-zinc-600")
 									li(class="flex items-start gap-2")
@@ -119,6 +121,7 @@ div
 									li(class="flex items-start gap-2")
 										span •
 										span Light posing guidance and direction throughout
+							NuxtLink(to="/photography/booking-calendar/basic-portrait" class="inline-block bg-brand-black text-white px-8 py-3 rounded-lg font-medium hover:bg-zinc-800 transition-colors duration-300") Book Now
 
 						//- Premium Portrait Package
 						.package-card
@@ -127,7 +130,7 @@ div
 								p(class="text-xl lg:text-2xl font-outfit text-brand-accent mt-2") $450
 							.package-description(class="mb-8")
 								p(class="text-zinc-600 leading-relaxed text-justify") A more elevated portrait experience designed for creators, influencers, professionals, and individuals who want a wider variety of looks and styles. With extended time and outfit flexibility, this package allows for dynamic creativity, multiple backgrounds, and more personalized direction. The final edits include refined color grading, enhanced lighting, and professional retouching.
-							.package-includes
+							.package-includes(class="mb-8")
 								h3(class="font-outfit text-lg font-semibold mb-4 uppercase tracking-wide") Includes:
 								ul(class="space-y-2 text-zinc-600")
 									li(class="flex items-start gap-2")
@@ -142,6 +145,7 @@ div
 									li(class="flex items-start gap-2")
 										span •
 										span Professional posing and creative guidance
+							NuxtLink(to="/photography/booking-calendar/premium-portrait" class="inline-block bg-brand-black text-white px-8 py-3 rounded-lg font-medium hover:bg-zinc-800 transition-colors duration-300") Book Now
 
 				//- Weddings Tab
 				.tab-panel(v-show="activeTab === 'weddings'")
@@ -177,9 +181,10 @@ div
 									li(class="flex items-start gap-2")
 										span •
 										span Travel included (NH, MA, RI)
-							.package-addon(class="bg-zinc-50 p-4 rounded-lg")
+							.package-addon(class="bg-zinc-50 p-4 rounded-lg mb-8")
 								p(class="font-semibold") ADDON: 
 									span(class="font-normal text-zinc-600") Cinematic recap video — $900
+							NuxtLink(to="/photography/booking-calendar/basic-wedding" class="inline-block bg-brand-black text-white px-8 py-3 rounded-lg font-medium hover:bg-zinc-800 transition-colors duration-300") Book Now
 
 						//- Deluxe Wedding Package
 						.package-card
@@ -206,9 +211,10 @@ div
 									li(class="flex items-start gap-2")
 										span •
 										span Advanced cinematic color grading
-							.package-addon(class="bg-zinc-50 p-4 rounded-lg")
+							.package-addon(class="bg-zinc-50 p-4 rounded-lg mb-8")
 								p(class="font-semibold") ADDON: 
 									span(class="font-normal text-zinc-600") Full wedding film — $1,500
+							NuxtLink(to="/photography/booking-calendar/deluxe-wedding" class="inline-block bg-brand-black text-white px-8 py-3 rounded-lg font-medium hover:bg-zinc-800 transition-colors duration-300") Book Now
 
 				//- Event Tab
 				.tab-panel(v-show="activeTab === 'event'")
@@ -241,7 +247,7 @@ div
 									span •
 									span Travel included (NH, MA, RI)
 
-						.package-addons(class="bg-zinc-50 p-6 rounded-lg")
+						.package-addons(class="bg-zinc-50 p-6 rounded-lg mb-8")
 							h3(class="font-outfit text-lg font-semibold mb-4 uppercase tracking-wide") Addons:
 							ul(class="space-y-2 text-zinc-600")
 								li(class="flex items-start gap-2")
@@ -250,6 +256,8 @@ div
 								li(class="flex items-start gap-2")
 									span •
 									span Red carpet setup — $250
+
+						NuxtLink(to="/photography/booking-calendar/event-photography" class="inline-block bg-brand-black text-white px-8 py-3 rounded-lg font-medium hover:bg-zinc-800 transition-colors duration-300") Book Now
 
 				//- Business Tab
 				.tab-panel(v-show="activeTab === 'business'")
@@ -288,8 +296,10 @@ div
 									span •
 									span Monthly content creation for social media
 
-						.package-note(class="bg-brand-tan p-6 rounded-lg")
+						.package-note(class="bg-brand-tan p-6 rounded-lg mb-8")
 							p(class="font-outfit font-medium text-lg") All business packages are customizable.
+
+						NuxtLink(to="/photography/booking-calendar/business-branding" class="inline-block bg-brand-black text-white px-8 py-3 rounded-lg font-medium hover:bg-zinc-800 transition-colors duration-300") Book Now
 
 	section#cta(class="lg:px-16 mb-20")
 		.cta-container(class="px-8 lg:px-20 py-16 lg:py-20 bg-brand-black lg:rounded-lg flex flex-col items-center justify-center text-center gap-6")

@@ -14,7 +14,7 @@ header(class="py-6 absolute top-0 left-0 w-full z-50 overflow-hidden pointer-eve
 			svg-logo(class="size-24")
 		div(class="ms-auto flex items-center gap-4")
 			.hamburger(class="pointer-events-auto" @click="$emit('toggleShow')")
-				svg-hamburger(:class="['size-8 fill-black', { 'fill-white': $route.path.startsWith('/services/'), '!fill-black': show }]")
+				svg-hamburger(:class="['size-8 fill-black', { 'fill-white': $route.path.startsWith('/services/') || $route.path.startsWith('/photography/booking-calendar/'), '!fill-black': show }]")
 </template>
 
 <style scoped>
