@@ -16,6 +16,11 @@ export default defineNuxtConfig({
 			weights: [100, 200, 300, 400, 500, 600, 700, 8800, 900],
 		},
 	},
+	runtimeConfig: {
+		public: {
+		  wixClientId: process.env.NUXT_PUBLIC_WIX_CLIENT_ID
+		}
+	},
 	nitro: {
 		preset: "vercel",
 	},

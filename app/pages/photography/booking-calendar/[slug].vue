@@ -1,21 +1,36 @@
 <script setup lang="ts">
+import type { TimeSlot } from '~/composables/useBooking'
+
 const route = useRoute()
 const settings = useSettings()
+const { 
+	isLoading, 
+	error, 
+	availableSlots, 
+	fetchAvailability, 
+	createBooking, 
+	getDayRange,
+	getMonthRange,
+	formatSlotTime 
+} = useBooking()
 
 const slug = computed(() => route.params.slug as string)
 
-// Package names mapping
-const packageNames: Record<string, string> = {
-	'birthday-session': 'Birthday Session',
-	'basic-portrait': 'Basic Portrait Package',
-	'premium-portrait': 'Premium Portrait Package',
-	'basic-wedding': 'Basic Wedding Package',
-	'deluxe-wedding': 'Deluxe Wedding Package',
-	'event-photography': 'Event Photography',
-	'business-branding': 'Business & Branding Photography',
+// Package names and Wix Service IDs mapping
+// TODO: Replace these with your actual Wix Bookings Service IDs
+const serviceConfig: Record<string, { name: string; serviceId: string }> = {
+	'birthday-session': { name: 'Birthday Session', serviceId: 'YOUR_BIRTHDAY_SESSION_SERVICE_ID' },
+	'basic-portrait': { name: 'Basic Portrait Package', serviceId: 'YOUR_BASIC_PORTRAIT_SERVICE_ID' },
+	'premium-portrait': { name: 'Premium Portrait Package', serviceId: 'YOUR_PREMIUM_PORTRAIT_SERVICE_ID' },
+	'basic-wedding': { name: 'Basic Wedding Package', serviceId: 'YOUR_BASIC_WEDDING_SERVICE_ID' },
+	'deluxe-wedding': { name: 'Deluxe Wedding Package', serviceId: 'YOUR_DELUXE_WEDDING_SERVICE_ID' },
+	'event-photography': { name: 'Event Photography', serviceId: 'YOUR_EVENT_PHOTOGRAPHY_SERVICE_ID' },
+	'business-branding': { name: 'Business & Branding Photography', serviceId: 'YOUR_BUSINESS_BRANDING_SERVICE_ID' },
 }
 
-const serviceName = computed(() => packageNames[slug.value] || 'Photography Session')
+const currentService = computed(() => serviceConfig[slug.value] || { name: 'Photography Session', serviceId: '' })
+const serviceName = computed(() => currentService.value.name)
+const serviceId = computed(() => currentService.value.serviceId)
 
 useHead({
 	title: () => `Book ${serviceName.value} - ${settings.value.siteName}`,
@@ -37,6 +52,8 @@ const staffMembers = [
 const selectedStaff = ref('any')
 const filterStaff = ref('all')
 const showMoreDetails = ref(false)
+const isBooking = ref(false)
+const bookingError = ref<string | null>(null)
 
 // Calendar state
 const currentDate = ref(new Date())
@@ -59,6 +76,29 @@ const formattedSelectedDate = computed(() => {
 	return `${day}, ${month} ${date}`
 })
 
+// Track which days have availability (fetched from Wix)
+const monthAvailability = ref<Set<number>>(new Set())
+
+// Fetch month availability when month changes
+const fetchMonthAvailability = async () => {
+	if (!serviceId.value) return
+	
+	const dateRange = getMonthRange(currentYear.value, currentMonth.value)
+	const staffFilter = filterStaff.value !== 'all' ? filterStaff.value : undefined
+	
+	const slots = await fetchAvailability(serviceId.value, dateRange, staffFilter)
+	
+	// Extract unique days that have availability
+	const daysWithSlots = new Set<number>()
+	slots.forEach((slot) => {
+		const slotDate = new Date(slot.startDate)
+		if (slotDate.getMonth() === currentMonth.value && slotDate.getFullYear() === currentYear.value) {
+			daysWithSlots.add(slotDate.getDate())
+		}
+	})
+	monthAvailability.value = daysWithSlots
+}
+
 // Generate calendar days
 const calendarDays = computed(() => {
 	const year = currentYear.value
@@ -78,28 +118,46 @@ const calendarDays = computed(() => {
 	// Days of the month
 	for (let i = 1; i <= daysInMonth; i++) {
 		const isToday = today.getDate() === i && today.getMonth() === month && today.getFullYear() === year
-		// Simulate availability (dates after today have availability)
 		const dateObj = new Date(year, month, i)
-		const hasAvailability = dateObj >= new Date(today.getFullYear(), today.getMonth(), today.getDate())
+		const isPastDate = dateObj < new Date(today.getFullYear(), today.getMonth(), today.getDate())
+		// Use real availability from Wix, or fallback to future dates if not loaded yet
+		const hasAvailability = !isPastDate && (monthAvailability.value.size === 0 || monthAvailability.value.has(i))
 		days.push({ date: i, isToday, hasAvailability })
 	}
 	
 	return days
 })
 
-// Time slots
+// Time slots from Wix availability
 const timeSlots = computed(() => {
 	if (!selectedDate.value) return []
-	// Generate time slots from 3:00 PM to 6:00 PM
-	return [
-		'3:00 pm', '3:30 pm',
-		'4:00 pm', '4:30 pm',
-		'5:00 pm', '5:30 pm',
-		'6:00 pm'
-	]
+	
+	// Filter slots for the selected date
+	return availableSlots.value.filter((slot) => {
+		const slotDate = new Date(slot.startDate)
+		return slotDate.toDateString() === selectedDate.value?.toDateString()
+	})
 })
 
-const selectedTimeSlot = ref<string | null>(null)
+// Formatted time slots for display
+const formattedTimeSlots = computed(() => {
+	return timeSlots.value.map((slot) => ({
+		...slot,
+		displayTime: formatSlotTime(slot.startDate),
+	}))
+})
+
+const selectedTimeSlot = ref<TimeSlot | null>(null)
+
+// Fetch availability when date is selected
+const fetchDayAvailability = async () => {
+	if (!selectedDate.value || !serviceId.value) return
+	
+	const dateRange = getDayRange(selectedDate.value)
+	const staffFilter = selectedStaff.value !== 'any' ? selectedStaff.value : undefined
+	
+	await fetchAvailability(serviceId.value, dateRange, staffFilter)
+}
 
 // Navigation
 const prevMonth = () => {
@@ -124,17 +182,71 @@ const isSelectedDate = (day: number | null) => {
 		selectedDate.value.getFullYear() === currentYear.value
 }
 
-const selectTime = (time: string) => {
-	selectedTimeSlot.value = time
+const selectTime = (slot: TimeSlot) => {
+	selectedTimeSlot.value = slot
 }
 
-// Form submission
+// Watch for changes and refetch availability
+watch([currentMonth, currentYear, filterStaff], () => {
+	fetchMonthAvailability()
+})
+
+watch([selectedDate, selectedStaff], () => {
+	fetchDayAvailability()
+})
+
+// Form submission - navigate to contact form with booking details
 const handleNext = () => {
 	if (selectedDate.value && selectedTimeSlot.value) {
-		// Navigate to contact or confirmation page
-		navigateTo('/contact')
+		// Store booking details and navigate to contact/confirmation
+		// You can use useState or query params to pass the data
+		const bookingData = {
+			serviceId: serviceId.value,
+			serviceName: serviceName.value,
+			slot: selectedTimeSlot.value,
+			staffId: selectedStaff.value,
+			date: selectedDate.value.toISOString(),
+		}
+		
+		// Option 1: Use query params
+		navigateTo({
+			path: '/contact',
+			query: {
+				booking: encodeURIComponent(JSON.stringify(bookingData)),
+			},
+		})
 	}
 }
+
+// Confirm booking directly (alternative to navigating to contact page)
+const handleConfirmBooking = async (contactDetails: { firstName: string; lastName: string; email: string; phone?: string }) => {
+	if (!selectedTimeSlot.value || !serviceId.value) return
+	
+	isBooking.value = true
+	bookingError.value = null
+	
+	try {
+		const result = await createBooking(selectedTimeSlot.value, serviceId.value, contactDetails)
+		
+		// Navigate to success page or show confirmation
+		navigateTo({
+			path: '/booking-confirmation',
+			query: { bookingId: result.booking?._id },
+		})
+	} catch (err) {
+		bookingError.value = err instanceof Error ? err.message : 'Failed to create booking'
+	} finally {
+		isBooking.value = false
+	}
+}
+
+// Initial fetch on mount
+onMounted(() => {
+	fetchMonthAvailability()
+	if (selectedDate.value) {
+		fetchDayAvailability()
+	}
+})
 </script>
 
 <template lang="pug">
@@ -214,16 +326,31 @@ div(class="pt-40 pb-0 lg:pt-40 lg:pb-0 bg-brand-black text-white")
 						svg(class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor")
 							path(stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7")
 				
-				.time-slots(class="grid grid-cols-2 gap-3")
+				//- Loading State
+				.loading-state(v-if="isLoading" class="flex items-center justify-center py-8")
+					svg(class="animate-spin h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24")
+						circle(class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4")
+						path(class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z")
+				
+				//- Error State
+				.error-state(v-else-if="error" class="text-red-400 text-sm py-4")
+					p {{ error }}
+				
+				//- No Slots Available
+				.no-slots(v-else-if="formattedTimeSlots.length === 0" class="text-zinc-400 text-sm py-4")
+					p No available time slots for this date.
+				
+				//- Time Slots Grid
+				.time-slots(v-else class="grid grid-cols-2 gap-3")
 					button(
-						v-for="time in timeSlots"
-						:key="time"
-						@click="selectTime(time)"
+						v-for="slot in formattedTimeSlots"
+						:key="slot.startDate"
+						@click="selectTime(slot)"
 						:class="[ \
 							'py-3 px-4 border rounded text-center transition-all', \
-							selectedTimeSlot === time ? 'bg-white text-black border-white' : 'border-zinc-600 hover:border-white' \
+							selectedTimeSlot?.startDate === slot.startDate ? 'bg-white text-black border-white' : 'border-zinc-600 hover:border-white' \
 						]"
-					) {{ time }}
+					) {{ slot.displayTime }}
 
 			//- Preferences Section
 			.preferences-section
@@ -259,13 +386,21 @@ div(class="pt-40 pb-0 lg:pt-40 lg:pb-0 bg-brand-black text-white")
 				.more-details(v-show="showMoreDetails" class="mb-8 text-sm text-zinc-400")
 					p Professional photography session tailored to your needs.
 				
+				//- Booking Error
+				.booking-error(v-if="bookingError" class="mb-4 p-3 bg-red-900/30 border border-red-500 rounded text-red-400 text-sm")
+					p {{ bookingError }}
+				
 				//- Next Button
 				button(
 					@click="handleNext"
-					:disabled="!selectedDate || !selectedTimeSlot"
+					:disabled="!selectedDate || !selectedTimeSlot || isBooking"
 					:class="[ \
-						'w-full py-3 rounded font-medium transition-all', \
-						selectedDate && selectedTimeSlot ? 'bg-white text-black hover:bg-zinc-200' : 'bg-zinc-700 text-zinc-500 cursor-not-allowed' \
+						'w-full py-3 rounded font-medium transition-all flex items-center justify-center gap-2', \
+						selectedDate && selectedTimeSlot && !isBooking ? 'bg-white text-black hover:bg-zinc-200' : 'bg-zinc-700 text-zinc-500 cursor-not-allowed' \
 					]"
-				) Next
+				)
+					svg(v-if="isBooking" class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24")
+						circle(class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4")
+						path(class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z")
+					span {{ isBooking ? 'Processing...' : 'Next' }}
 </template>
