@@ -6,15 +6,18 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "preview": "npm run build && wrangler dev",
+    "postinstall": "nuxt prepare",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
     "@nuxt/fonts": "^0.11.4",
     "@nuxt/image": "^1.11.0",
     "@nuxtjs/tailwindcss": "^7.0.0-beta.0",
-    "@wix/bookings": "^1.0.1284",
-    "@wix/sdk": "^1.21.2",
+    "@wix/bookings": "^1.0.1348",
+    "@wix/redirects": "^1.0.112",
+    "@wix/sdk": "^1.21.5",
     "gsap": "^3.13.0",
     "lenis": "^1.3.11",
     "nuxt": "^4.1.3",
@@ -25,6 +28,8 @@
   },
   "devDependencies": {
     "@types/node": "^25.0.10",
-    "vite-plugin-pug": "^0.4.1"
+    "nitro-cloudflare-dev": "^0.2.2",
+    "vite-plugin-pug": "^0.4.1",
+    "wrangler": "^4.171.0"
   }
 }
