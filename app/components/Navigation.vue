@@ -1,205 +1,183 @@
 <script setup lang="ts">
-const { $gsap } = useNuxtApp() as any
-const menu = ref()
-const mainList = ref()
-const childrenList = ref()
-const backButton = ref()
+interface NavItem {
+	name: string
+	href?: string
+	children?: NavItem[]
+}
+
+const props = defineProps<{ show: boolean }>()
+const emit = defineEmits<{ toggleShow: [] }>()
+
+const { $gsap } = useNuxtApp()
+
+const menu = ref<HTMLElement>()
+const mainList = ref<HTMLElement[]>([])
+const childrenList = ref<HTMLElement[]>([])
+const backButton = ref<HTMLElement>()
 const isVisible = ref(false)
 const currentView = ref<'main' | 'children'>('main')
-const currentParent = ref<any>(null)
-
-const props = defineProps({
-	show: Boolean,
-})
-
-const emit = defineEmits(['toggleShow'])
+const currentParent = ref<NavItem | null>(null)
 
 const nav = useNavigation()
 
-const showChildren = (item: any) => {
-	if (!item.children || item.children.length === 0) return
-	
+const SLIDE_DISTANCE = 100
+
+const animateOut = (elements: HTMLElement[] | undefined, x: number, onComplete?: () => void) => {
+	if (!elements?.length) {
+		onComplete?.()
+		return
+	}
+
+	$gsap.to(elements, {
+		x,
+		opacity: 0,
+		duration: 0.4,
+		ease: 'power3.in',
+		onComplete,
+	})
+}
+
+const animateIn = (elements: HTMLElement[] | undefined, fromX: number, fromY = 0) => {
+	if (!elements?.length) return
+
+	$gsap.set(elements, { x: fromX, y: fromY, opacity: 0 })
+	$gsap.to(elements, {
+		x: 0,
+		y: 0,
+		opacity: 1,
+		duration: 0.4,
+		stagger: 0.08,
+		ease: 'power3.out',
+	})
+}
+
+const showChildren = (item: NavItem) => {
+	if (!item.children?.length) return
+
 	currentParent.value = item
-	currentView.value = 'children'
-	
-	nextTick(() => {
-		// Hide main list
-		if (mainList.value && Array.isArray(mainList.value)) {
-			$gsap.to(mainList.value, {
-				x: -100,
-				opacity: 0,
-				duration: 0.4,
-				ease: "power3.in",
-			})
-		}
-		
-		// Show children list and back button
-		if (childrenList.value && Array.isArray(childrenList.value)) {
-			$gsap.set(childrenList.value, {
-				x: 100,
-				opacity: 0,
-			})
-			
-			$gsap.to(childrenList.value, {
-				x: 0,
-				opacity: 1,
-				duration: 0.4,
-				stagger: 0.08,
-				ease: "power3.out",
-			})
-		}
-		
-		if (backButton.value) {
-			$gsap.set(backButton.value, {
-				opacity: 0,
-			})
-			
-			$gsap.to(backButton.value, {
-				opacity: 1,
-				duration: 0.3,
-				delay: 0.2,
-			})
-		}
+
+	animateOut(mainList.value, -SLIDE_DISTANCE, () => {
+		currentView.value = 'children'
+
+		nextTick(() => {
+			animateIn(childrenList.value, SLIDE_DISTANCE)
+
+			if (backButton.value) {
+				$gsap.set(backButton.value, { opacity: 0 })
+				$gsap.to(backButton.value, { opacity: 1, duration: 0.3, delay: 0.2 })
+			}
+		})
 	})
 }
 
 const showMain = () => {
-	// Hide children list and back button
-	if (childrenList.value && Array.isArray(childrenList.value)) {
-		$gsap.to(childrenList.value, {
-			x: 100,
-			opacity: 0,
-			duration: 0.4,
-			ease: "power3.in",
-		})
-	}
-	
 	if (backButton.value) {
-		$gsap.to(backButton.value, {
-			opacity: 0,
-			duration: 0.3,
-		})
+		$gsap.to(backButton.value, { opacity: 0, duration: 0.3 })
 	}
-	
-	// Show main list
-	nextTick(() => {
-		if (mainList.value && Array.isArray(mainList.value)) {
-			$gsap.set(mainList.value, {
-				x: -100,
-				opacity: 0,
-			})
-			
-			$gsap.to(mainList.value, {
-				x: 0,
-				opacity: 1,
-				duration: 0.4,
-				stagger: 0.08,
-				ease: "power3.out",
-				onComplete: () => {
-					currentView.value = 'main'
-					currentParent.value = null
-				}
-			})
-		} else {
-			currentView.value = 'main'
-			currentParent.value = null
-		}
+
+	animateOut(childrenList.value, SLIDE_DISTANCE, () => {
+		currentView.value = 'main'
+		currentParent.value = null
+
+		nextTick(() => animateIn(mainList.value, -SLIDE_DISTANCE))
 	})
 }
 
-const handleItemClick = (item: any, event?: Event) => {
-	if (item.children && item.children.length > 0) {
+const handleItemClick = (item: NavItem, event?: Event) => {
+	if (item.children?.length) {
 		event?.preventDefault()
 		showChildren(item)
-	} else {
-		// Regular navigation item
-		emit('toggleShow')
+		return
 	}
+
+	emit('toggleShow')
 }
 
-watch(() => props.show, (newValue) => {
-	if (newValue) {
-		isVisible.value = true
-		currentView.value = 'main'
-		currentParent.value = null
-		nextTick(() => {
-			if (mainList.value && Array.isArray(mainList.value)) {
-				$gsap.set(mainList.value, {
-					y: 50,
-					opacity: 0,
-				})
-			}
-			if (childrenList.value && Array.isArray(childrenList.value)) {
-				$gsap.set(childrenList.value, {
-					x: 100,
-					opacity: 0,
-				})
-			}
-			if (backButton.value) {
-				$gsap.set(backButton.value, {
-					opacity: 0,
-				})
-			}
-			$gsap.from(menu.value, {
-				yPercent: -100,
-				duration: 0.8,
-				ease: "power4.out",
-				onComplete: () => {
-					if (mainList.value && Array.isArray(mainList.value)) {
-						$gsap.to(mainList.value, {
-							y: 0,
-							opacity: 1,
-							duration: 0.3,
-							stagger: 0.1,
-							ease: "power3.out",
-						})
-					}
-				}
-			})
-		})
-	} else {
+watch(() => props.show, (isOpen) => {
+	if (!isOpen) {
 		$gsap.to(menu.value, {
 			duration: 0.5,
 			yPercent: -100,
-			ease: "power3.in",
+			ease: 'power3.in',
 			opacity: 0,
 			onComplete: () => {
 				isVisible.value = false
 				currentView.value = 'main'
 				currentParent.value = null
-			}
+			},
 		})
+		return
 	}
+
+	isVisible.value = true
+	currentView.value = 'main'
+	currentParent.value = null
+
+	nextTick(() => {
+		$gsap.set(mainList.value, { y: 50, opacity: 0 })
+		$gsap.set(childrenList.value, { x: SLIDE_DISTANCE, opacity: 0 })
+
+		if (backButton.value) {
+			$gsap.set(backButton.value, { opacity: 0 })
+		}
+
+		$gsap.from(menu.value, {
+			yPercent: -100,
+			duration: 0.8,
+			ease: 'power4.out',
+			onComplete: () => {
+				$gsap.to(mainList.value, {
+					y: 0,
+					opacity: 1,
+					duration: 0.3,
+					stagger: 0.1,
+					ease: 'power3.out',
+				})
+			},
+		})
+	})
 })
 </script>
 
 <template lang="pug">
 div
-	nav(ref="menu" class="fixed top-0 right-0 z-40 bg-[#f6f3eb] backdrop-blur-lg w-full h-dvh px-4 lg:px-16 py-20 flex items-end" v-if="isVisible")
+	nav(ref="menu" v-if="isVisible" class="fixed top-0 right-0 z-40 bg-white w-full h-dvh px-4 lg:px-16 py-20 flex items-end")
 		div(class="w-full relative")
-			//- Back button
-			button(ref="backButton" @click="showMain" class="absolute top-0 left-0 mb-8 text-lg lg:text-xl font-manrope uppercase tracking-tight hover:text-brand-accent duration-300 flex items-center gap-2 opacity-0" v-if="currentView === 'children'")
+			button(
+				v-if="currentView === 'children'"
+				ref="backButton"
+				@click="showMain"
+				class="absolute top-0 left-0 mb-8 text-base lg:text-lg font-manrope uppercase tracking-tight hover:text-brand-yellow duration-300 flex items-center gap-2 opacity-0"
+			)
 				span ← Back
-			
-			//- Main menu
-			ul(class="*:tracking-tight uppercase font-light space-y-4 text-5xl lg:text-7xl pt-12 font-manrope" v-if="currentView === 'main'")
-				li(ref="mainList" v-for="(item, index) in nav" :key="index")
-					span(v-if="item.children && item.children.length > 0" @click="handleItemClick(item)" class="cursor-pointer hover:text-brand-accent duration-300") {{ item.name }}
-					NuxtLink(v-else :to="item.href" exactActiveClass='active' @click="handleItemClick(item)" class="hover:text-brand-accent duration-300") {{ item.name }}
-			
-			//- Children menu
-			ul(class="*:tracking-tight uppercase font-light space-y-4 text-2xl lg:text-5xl pt-12 font-manrope w-full" v-if="currentView === 'children' && currentParent")
-				li(ref="childrenList" v-for="(child, index) in currentParent.children" :key="index")
-					NuxtLink(:to="child.href" exactActiveClass='active' @click="$emit('toggleShow')" class="hover:text-brand-accent duration-300") {{ child.name }}
+
+			ul(v-if="currentView === 'main'" class="*:tracking-tight uppercase font-light space-y-4 text-4xl lg:text-6xl pt-12 font-manrope")
+				li(ref="mainList" v-for="item in nav" :key="item.name")
+					span(
+						v-if="item.children?.length"
+						@click="handleItemClick(item)"
+						class="cursor-pointer hover:text-brand-yellow duration-300"
+					) {{ item.name }}
+					NuxtLink(
+						v-else
+						:to="item.href"
+						exactActiveClass="active"
+						@click="handleItemClick(item)"
+						class="hover:text-brand-yellow duration-300"
+					) {{ item.name }}
+
+			ul(v-if="currentView === 'children' && currentParent" class="*:tracking-tight uppercase font-light space-y-4 text-xl lg:text-4xl pt-12 font-manrope w-full")
+				li(ref="childrenList" v-for="child in currentParent.children" :key="child.name")
+					NuxtLink(
+						:to="child.href"
+						exactActiveClass="active"
+						@click="$emit('toggleShow')"
+						class="hover:text-brand-yellow duration-300"
+					) {{ child.name }}
 </template>
 
 <style scoped>
 .active {
-	color: #f1da68;
+	color: var(--color-brand-yellow);
 }
-
-/* nav {
-	background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' fill='white' opacity='0.8'/%3E%3C/svg%3E"), radial-gradient(circle at 99.6901% 99.2308%, #f6f3eb, transparent 35%), linear-gradient(121deg, #f6f3eb, #f6f3eb);
-  background-blend-mode: overlay, normal;
-} */
 </style>

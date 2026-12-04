@@ -1,10 +1,5 @@
 <script setup lang="ts">
-defineProps({
-	show: {
-		type: Boolean,
-		required: true
-	}
-})
+defineProps<{ show: boolean }>()
 </script>
 
 <template lang="pug">
@@ -14,16 +9,5 @@ header(class="py-6 absolute top-0 left-0 w-full z-50 overflow-hidden pointer-eve
 			svg-logo(class="size-24")
 		div(class="ms-auto flex items-center gap-4")
 			.hamburger(class="pointer-events-auto" @click="$emit('toggleShow')")
-				svg-hamburger(:class="['size-8 fill-black', { 'fill-white': $route.path.startsWith('/services/') || $route.path.startsWith('/photography/booking-calendar/'), '!fill-black': show }]")
+				svg-hamburger(:class="['size-8 fill-black', { 'fill-white': $route.path.startsWith('/services/'), '!fill-black': show }]")
 </template>
-
-<style scoped>
-.logo-nav-enter-active, .logo-nav-leave-active  {
-	transition: opacity 0.15s ease-in;
-}
-
-.logo-nav-enter-from,
-.logo-nav-leave-to {
-	opacity: 0;
-}
-</style>

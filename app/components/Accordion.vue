@@ -1,25 +1,32 @@
 <script setup lang="ts">
-defineProps(['accordionItems', 'reason'])
-const accordion_idx = ref(null)
-
-const toggleAcc = (index: any) => {
-	accordion_idx.value = accordion_idx.value === index ? null : index
+interface LinkItem {
+	title: string
+	href: string
 }
-const isOpen = (index: any) => accordion_idx.value === index
+
+interface AccordionItem {
+	title: string
+	links: LinkItem[]
+}
+
+defineProps<{ accordionItems: AccordionItem[] }>()
+
+const openIndex = ref<number | null>(null)
+
+const toggle = (index: number) => {
+	openIndex.value = openIndex.value === index ? null : index
+}
 </script>
 
 <template lang="pug">
 .accordion
-	.accordion-item(v-for="(item, idx) in accordionItems" :key="idx" class="border-t border-zinc-200")
+	.accordion-item(v-for="(item, index) in accordionItems" :key="item.title" class="border-t border-zinc-200")
 		.container
-			.accordion-header(class="py-4 flex items-center" @click="toggleAcc(idx)")
+			.accordion-header(class="py-4 flex items-center" @click="toggle(index)")
 				h3(class="capitalize") {{ item.title }}
-				div(v-if="isOpen(idx)" class="ms-auto") -
-				div(v-else class="ms-auto") +
-			.accordion-content(class="py-4" v-if="isOpen(idx)")
-				//- p(class="capitalize text-neutral-500 text-sm") {{ item.content }}
-				ul(class="columns-2 lg:columns-4 text-neutral-500 text-sm" v-if="reason === 'top'")
-					li(v-for="(item, index) in item.flights" :key="index") #[NuxtLink(:to="item.href") {{ item.title }}]
-				ul(class="flex flex-col gap-4 text-neutral-500 text-sm" v-if="reason === 'links'")
-					li(v-for="(item, index) in item.links" :key="index") #[NuxtLink(:to="item.href") {{ item.title }}]
+				div(class="ms-auto") {{ openIndex === index ? '-' : '+' }}
+			.accordion-content(v-if="openIndex === index" class="py-4")
+				ul(class="flex flex-col gap-4 text-neutral-500 text-sm")
+					li(v-for="link in item.links" :key="link.href")
+						NuxtLink(:to="link.href") {{ link.title }}
 </template>
