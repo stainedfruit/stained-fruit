@@ -3,15 +3,15 @@ import type { TimeSlot } from '~/composables/useBooking'
 
 const route = useRoute()
 const settings = useSettings()
-const { 
-	isLoading, 
-	error, 
-	availableSlots, 
-	fetchAvailability, 
-	createBooking, 
+const {
+	isLoading,
+	error,
+	availableSlots,
+	fetchAvailability,
+	createCheckoutRedirect,
 	getDayRange,
 	getMonthRange,
-	formatSlotTime 
+	formatSlotTime
 } = useBooking()
 
 const slug = computed(() => route.params.slug as string)
@@ -19,13 +19,13 @@ const slug = computed(() => route.params.slug as string)
 // Package names and Wix Service IDs mapping
 // TODO: Replace these with your actual Wix Bookings Service IDs
 const serviceConfig: Record<string, { name: string; serviceId: string }> = {
-	'birthday-session': { name: 'Birthday Session', serviceId: 'YOUR_BIRTHDAY_SESSION_SERVICE_ID' },
-	'basic-portrait': { name: 'Basic Portrait Package', serviceId: 'YOUR_BASIC_PORTRAIT_SERVICE_ID' },
-	'premium-portrait': { name: 'Premium Portrait Package', serviceId: 'YOUR_PREMIUM_PORTRAIT_SERVICE_ID' },
-	'basic-wedding': { name: 'Basic Wedding Package', serviceId: 'YOUR_BASIC_WEDDING_SERVICE_ID' },
-	'deluxe-wedding': { name: 'Deluxe Wedding Package', serviceId: 'YOUR_DELUXE_WEDDING_SERVICE_ID' },
-	'event-photography': { name: 'Event Photography', serviceId: 'YOUR_EVENT_PHOTOGRAPHY_SERVICE_ID' },
-	'business-branding': { name: 'Business & Branding Photography', serviceId: 'YOUR_BUSINESS_BRANDING_SERVICE_ID' },
+	'birthday-session': { name: 'Birthday Session', serviceId: '48bea134-538d-4907-a8b1-1c50ad6ed033' },
+	'basic-portrait': { name: 'Basic Portrait Package', serviceId: 'a991c43a-e774-4d38-95e5-665dbb729e80' },
+	'premium-portrait': { name: 'Premium Portrait Package', serviceId: 'a800b387-9c4e-41a8-b7b3-fb6219052f28' },
+	'basic-wedding': { name: 'Basic Wedding Package', serviceId: '4186621a-bf21-4cda-b52c-44635e0c5adb' },
+	'deluxe-wedding': { name: 'Deluxe Wedding Package', serviceId: '' },
+	'event-photography': { name: 'Event Photography', serviceId: '' },
+	'business-branding': { name: 'Business & Branding Photography', serviceId: '' },
 }
 
 const currentService = computed(() => serviceConfig[slug.value] || { name: 'Photography Session', serviceId: '' })
@@ -79,24 +79,44 @@ const formattedSelectedDate = computed(() => {
 // Track which days have availability (fetched from Wix)
 const monthAvailability = ref<Set<number>>(new Set())
 
-// Fetch month availability when month changes
+// Fetch month availability independently (does NOT touch availableSlots)
+const isFetchingMonth = ref(false)
 const fetchMonthAvailability = async () => {
 	if (!serviceId.value) return
-	
-	const dateRange = getMonthRange(currentYear.value, currentMonth.value)
-	const staffFilter = filterStaff.value !== 'all' ? filterStaff.value : undefined
-	
-	const slots = await fetchAvailability(serviceId.value, dateRange, staffFilter)
-	
-	// Extract unique days that have availability
-	const daysWithSlots = new Set<number>()
-	slots.forEach((slot) => {
-		const slotDate = new Date(slot.startDate)
-		if (slotDate.getMonth() === currentMonth.value && slotDate.getFullYear() === currentYear.value) {
-			daysWithSlots.add(slotDate.getDate())
-		}
-	})
-	monthAvailability.value = daysWithSlots
+
+	isFetchingMonth.value = true
+	try {
+		const wixClient = useWixClient()
+		await ensureWixTokens()
+
+		const dateRange = getMonthRange(currentYear.value, currentMonth.value)
+		const staffFilter = filterStaff.value !== 'all' ? filterStaff.value : undefined
+
+		const response = await wixClient.availabilityCalendar.queryAvailability({
+			filter: {
+				serviceId: serviceId.value,
+				startDate: dateRange.from.toISOString(),
+				endDate: dateRange.to.toISOString(),
+				...(staffFilter ? { resourceId: staffFilter } : {}),
+			},
+		})
+
+		const entries = response.availabilityEntries ?? []
+		const daysWithSlots = new Set<number>()
+		entries.forEach((entry: (typeof entries)[number]) => {
+			if (entry.bookable && entry.slot?.startDate) {
+				const slotDate = new Date(entry.slot.startDate)
+				if (slotDate.getMonth() === currentMonth.value && slotDate.getFullYear() === currentYear.value) {
+					daysWithSlots.add(slotDate.getDate())
+				}
+			}
+		})
+		monthAvailability.value = daysWithSlots
+	} catch {
+		monthAvailability.value = new Set()
+	} finally {
+		isFetchingMonth.value = false
+	}
 }
 
 // Generate calendar days
@@ -195,47 +215,23 @@ watch([selectedDate, selectedStaff], () => {
 	fetchDayAvailability()
 })
 
-// Form submission - navigate to contact form with booking details
-const handleNext = () => {
-	if (selectedDate.value && selectedTimeSlot.value) {
-		// Store booking details and navigate to contact/confirmation
-		// You can use useState or query params to pass the data
-		const bookingData = {
-			serviceId: serviceId.value,
-			serviceName: serviceName.value,
-			slot: selectedTimeSlot.value,
-			staffId: selectedStaff.value,
-			date: selectedDate.value.toISOString(),
-		}
-		
-		// Option 1: Use query params
-		navigateTo({
-			path: '/contact',
-			query: {
-				booking: encodeURIComponent(JSON.stringify(bookingData)),
-			},
-		})
-	}
-}
+// Redirect to Wix Bookings checkout
+const handleBookNow = async () => {
+	if (!selectedDate.value || !selectedTimeSlot.value || !serviceId.value) return
 
-// Confirm booking directly (alternative to navigating to contact page)
-const handleConfirmBooking = async (contactDetails: { firstName: string; lastName: string; email: string; phone?: string }) => {
-	if (!selectedTimeSlot.value || !serviceId.value) return
-	
 	isBooking.value = true
 	bookingError.value = null
-	
+
 	try {
-		const result = await createBooking(selectedTimeSlot.value, serviceId.value, contactDetails)
-		
-		// Navigate to success page or show confirmation
-		navigateTo({
-			path: '/booking-confirmation',
-			query: { bookingId: result.booking?._id },
-		})
+		const origin = window.location.origin
+		const redirectUrl = await createCheckoutRedirect(
+			selectedTimeSlot.value,
+			serviceId.value,
+			`${origin}/booking-confirmed`,
+		)
+		window.location.href = redirectUrl
 	} catch (err) {
-		bookingError.value = err instanceof Error ? err.message : 'Failed to create booking'
-	} finally {
+		bookingError.value = err instanceof Error ? err.message : 'Failed to start checkout'
 		isBooking.value = false
 	}
 }
@@ -392,7 +388,7 @@ div(class="pt-40 pb-0 lg:pt-40 lg:pb-0 bg-brand-black text-white")
 				
 				//- Next Button
 				button(
-					@click="handleNext"
+					@click="handleBookNow"
 					:disabled="!selectedDate || !selectedTimeSlot || isBooking"
 					:class="[ \
 						'w-full py-3 rounded font-medium transition-all flex items-center justify-center gap-2', \
@@ -402,5 +398,5 @@ div(class="pt-40 pb-0 lg:pt-40 lg:pb-0 bg-brand-black text-white")
 					svg(v-if="isBooking" class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24")
 						circle(class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4")
 						path(class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z")
-					span {{ isBooking ? 'Processing...' : 'Next' }}
+					span {{ isBooking ? 'Redirecting to checkout...' : 'Book Now' }}
 </template>

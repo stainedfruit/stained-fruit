@@ -1,8 +1,7 @@
-import type { availabilityCalendar } from '@wix/bookings'
-
 export interface TimeSlot {
   startDate: string
   endDate: string
+  scheduleId?: string
   staffMemberId?: string
   resource?: {
     id?: string
@@ -39,6 +38,8 @@ export const useBooking = () => {
     availableSlots.value = []
 
     try {
+      await ensureWixTokens()
+
       const query = {
         filter: {
           serviceId,
@@ -50,12 +51,14 @@ export const useBooking = () => {
 
       const response = await wixClient.availabilityCalendar.queryAvailability(query)
 
-      if (response.availabilityEntries) {
-        availableSlots.value = response.availabilityEntries
-          .filter((entry) => entry.bookable)
-          .map((entry) => ({
+      const entries = response.availabilityEntries ?? []
+      if (entries.length > 0) {
+        availableSlots.value = entries
+          .filter((entry: (typeof entries)[number]) => entry.bookable)
+          .map((entry: (typeof entries)[number]) => ({
             startDate: entry.slot?.startDate || '',
             endDate: entry.slot?.endDate || '',
+            scheduleId: entry.slot?.scheduleId,
             staffMemberId: entry.slot?.resource?.id,
             resource: entry.slot?.resource,
           }))
@@ -114,6 +117,44 @@ export const useBooking = () => {
   }
 
   /**
+   * Create a redirect session to Wix Bookings checkout
+   */
+  const createCheckoutRedirect = async (
+    slot: TimeSlot,
+    serviceId: string,
+    postFlowUrl: string,
+  ): Promise<string> => {
+    await ensureWixTokens()
+
+    const response = await wixClient.redirects.createRedirectSession({
+      bookingsCheckout: {
+        slotAvailability: {
+          slot: {
+            serviceId,
+            scheduleId: slot.scheduleId,
+            startDate: slot.startDate,
+            endDate: slot.endDate,
+            resource: slot.resource,
+          },
+          bookable: true,
+        },
+        timezone: 'Africa/Accra',
+      },
+      callbacks: {
+        postFlowUrl,
+        thankYouPageUrl: postFlowUrl,
+      },
+    })
+
+    const redirectUrl = response.redirectSession?.fullUrl
+    if (!redirectUrl) {
+      throw new Error('Failed to create checkout redirect')
+    }
+
+    return redirectUrl
+  }
+
+  /**
    * Get a date range for a specific day (start of day to end of day)
    */
   const getDayRange = (date: Date): DateRange => {
@@ -154,6 +195,7 @@ export const useBooking = () => {
     availableSlots: readonly(availableSlots),
     fetchAvailability,
     createBooking,
+    createCheckoutRedirect,
     getDayRange,
     getMonthRange,
     formatSlotTime,
