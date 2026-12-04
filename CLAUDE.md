@@ -38,24 +38,17 @@ All Vue templates use **Pug** (not HTML). The `vite-plugin-pug` dev dependency e
 - **GSAP** (`gsap.client.ts`): Provides `$gsap`, `$ScrollTrigger`, `$SplitText` via `useNuxtApp()`. Used for scroll-driven animations.
 - **Lenis** (`lenis.client.ts`): Smooth scroll. Provides `$lenis`. Navigation overlay stops/starts Lenis.
 
-### Wix Bookings Integration
-
-Photography booking flow uses the Wix SDK:
-- `useWixClient` — singleton Wix client authenticated via `NUXT_PUBLIC_WIX_CLIENT_ID`
-- `useBooking` — composable for fetching availability and creating bookings against Wix Bookings API
-- Booking calendar page: `pages/photography/booking-calendar/[slug].vue`
-
 ### Routing
 
-- Service pages use dynamic route `pages/services/[slug].vue` resolved against slugs from `assets/data.ts`
-- Photography packages at `pages/photography/packages.vue`
+- Service pages use dynamic route `pages/services/[slug].vue`, resolved against the `slug` field in `assets/data.ts`
+- Photography packages at `pages/photography/packages.vue` — static packages from `assets/data.ts`, each CTA links to `/contact`
 - `router.options.ts` forces instant scroll-to-top on navigation
-- Footer is hidden on homepage and booking calendar pages (see `app.vue`)
+- Footer is hidden on the homepage (see `app.vue`)
 
 ### Data
 
-Static content (FAQ accordion, reviews, services list, footer links) lives in `app/assets/data.ts`. Services are defined here with their slugs, descriptions, and images.
+Static content lives in `app/assets/data.ts`: services (with slugs, descriptions, images), photography packages and tabs, about page values/approach/stats, FAQ accordion, reviews, and footer links.
 
 ### Environment Variables
 
-- `NUXT_PUBLIC_WIX_CLIENT_ID` — required for Wix Bookings functionality
+None required at runtime.

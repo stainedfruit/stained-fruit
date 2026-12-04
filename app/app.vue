@@ -1,19 +1,31 @@
 <script setup lang="ts">
-const { $lenis } = useNuxtApp() as any
+const { $lenis } = useNuxtApp()
 const settings = useSettings()
+
+const show = ref(false)
+
+const toggleShow = () => {
+	show.value = !show.value
+
+	if (show.value) {
+		$lenis?.stop()
+	} else {
+		$lenis?.start()
+	}
+}
 
 useHead({
 	title: () => `${settings.value.siteName} | ${settings.value.ogSiteName}`,
 	htmlAttrs: {
-    lang: 'en'
-  },
-  link: [
-    {
-      rel: 'icon',
-      type: 'image/ico',
-      href: '/favicon.ico'
-    }
-  ]
+		lang: 'en'
+	},
+	link: [
+		{
+			rel: 'icon',
+			type: 'image/ico',
+			href: '/favicon.ico'
+		}
+	]
 })
 
 useSeoMeta({
@@ -30,18 +42,6 @@ useSeoMeta({
 	twitterImage: 'https://res.cloudinary.com/dyr6sb7gn/image/upload/v1760099718/Stained%20Fruit/og.png',
 	twitterDescription: () => settings.value.siteDescription,
 })
-
-const show = ref(false)
-
-const toggleShow = () => {
-	show.value = !show.value
-
-	if(show.value) {
-		$lenis.stop()
-	} else {
-		$lenis.start()
-	}
-}
 </script>
 
 <template lang="pug">
@@ -50,5 +50,5 @@ const toggleShow = () => {
 	Navigation(:show="show" @toggle-show="toggleShow")
 	main(class="grow")
 		NuxtPage
-	app-footer(v-if="$route.path !== '/' && !$route.path.startsWith('/photography/booking-calendar/')")
+	//- app-footer(v-if="$route.path !== '/'")
 </template>
