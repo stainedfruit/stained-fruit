@@ -143,49 +143,159 @@ export const photographyPackages: PhotographyPackage[] = [
 	{ tab: 'business', name: 'Business & Branding Photography' },
 ]
 
-export const aboutValues = [
+export interface StudioPhoto {
+	src: string
+	alt: string
+	categories: string[]
+	width: number
+	height: number
+}
+
+export const studioPhotos: StudioPhoto[] = [
 	{
-		title: 'Creativity First',
-		content: 'We believe in pushing boundaries and exploring new creative territories. Every project is an opportunity to innovate and create something truly exceptional that resonates with audiences.'
+		src: '/gallery/photography/0.webp',
+		alt: 'Photographer in a Stained Fruit tee holding a camera',
+		categories: ['portrait', 'business'],
+		width: 1024,
+		height: 1536
 	},
 	{
-		title: 'Client Partnership',
-		content: 'Your success is our success. We work as an extension of your team, building lasting relationships based on trust, transparency, and shared commitment to achieving your goals.'
+		src: '/gallery/photography/1.webp',
+		alt: 'Stained Fruit team handing out branded business cards',
+		categories: ['business'],
+		width: 1024,
+		height: 1024
 	},
 	{
-		title: 'Excellence Always',
-		content: 'We hold ourselves to the highest standards in every aspect of our work. From initial concept to final delivery, we\'re committed to excellence and continuous improvement.'
+		src: '/gallery/photography/2.webp',
+		alt: 'Creative team reviewing a shoot around the studio table',
+		categories: ['business'],
+		width: 1024,
+		height: 1024
+	},
+	{
+		src: '/gallery/photography/3.webp',
+		alt: 'Production team color grading photos in the studio',
+		categories: ['business'],
+		width: 1024,
+		height: 1024
+	},
+	{
+		src: '/gallery/photography/4.webp',
+		alt: 'Close-up of a Stained Fruit business card',
+		categories: ['business'],
+		width: 1536,
+		height: 1024
+	},
+	{
+		src: '/gallery/photography/5.webp',
+		alt: 'Photographer checking his camera in the studio',
+		categories: ['portrait', 'business'],
+		width: 1024,
+		height: 1024
+	},
+	{
+		src: '/gallery/photography/6.webp',
+		alt: 'Team collaborating around a laptop',
+		categories: ['business'],
+		width: 1024,
+		height: 1536
+	},
+	{
+		src: '/home-slider/1.webp',
+		alt: 'Designer working at a studio desk',
+		categories: ['business'],
+		width: 1248,
+		height: 832
+	},
+	{
+		src: '/home-slider/2.webp',
+		alt: 'Editor color grading video footage',
+		categories: ['business'],
+		width: 1248,
+		height: 832
+	},
+	{
+		src: '/home-slider/3.webp',
+		alt: 'Portrait of a photographer holding her camera',
+		categories: ['portrait'],
+		width: 1248,
+		height: 832
+	},
+	{
+		src: '/home-slider/4.webp',
+		alt: 'Portrait of a creative in his studio',
+		categories: ['portrait'],
+		width: 1248,
+		height: 832
+	},
+	{
+		src: '/home-slider/5.webp',
+		alt: 'Strategist reviewing analytics on a laptop',
+		categories: ['business'],
+		width: 1248,
+		height: 832
+	},
+	{
+		src: '/home-slider/6.webp',
+		alt: 'Team member sharing ideas in the studio',
+		categories: ['business'],
+		width: 1248,
+		height: 832
+	},
+	{
+		src: '/home-slider/7.webp',
+		alt: 'Video editor reviewing footage at night',
+		categories: ['business'],
+		width: 1248,
+		height: 832
 	},
 ]
 
-export const aboutApproach = [
-	{
-		step: '01',
-		title: 'Discovery',
-		content: 'We begin every project with a deep dive into your business, goals, target audience, and market landscape. This foundation ensures our solutions are strategically aligned with your objectives.'
-	},
-	{
-		step: '02',
-		title: 'Strategy & Design',
-		content: 'Armed with insights, we develop comprehensive strategies and create compelling designs. Through iterative collaboration, we refine concepts until they perfectly capture your brand essence.'
-	},
-	{
-		step: '03',
-		title: 'Development',
-		content: 'Our technical team brings designs to life with clean, efficient code. We build scalable solutions that perform flawlessly across all devices and platforms.'
-	},
-	{
-		step: '04',
-		title: 'Launch & Growth',
-		content: 'We ensure smooth launches and provide ongoing support to help you grow. Our partnership extends beyond delivery, helping you maximize the impact of your new brand presence.'
-	},
-]
+export interface TeamMember {
+	name: string
+	role: string
+	image: string
+	paragraphs: string[]
+	closing: string
+	note?: string
+	links: { label: string; href: string }[]
+}
 
-export const aboutStats = [
-	{ value: '100+', label: 'Projects Delivered' },
-	{ value: '50+', label: 'Happy Clients' },
-	{ value: '5+', label: 'Years Experience' },
-	{ value: '15+', label: 'Team Members' },
+export const teamMembers: TeamMember[] = [
+	{
+		name: 'Terrick Nii Obodai Torgbor',
+		role: 'Co-Founder | Director of Strategy & Growth',
+		image: '/team/terrick.webp',
+		paragraphs: [
+			"I was born and raised in Ghana, where culture, enterprise and storytelling are part of everyday life. I began my career in Ghana's advertising and creative industry through the Advertising Association of Ghana, which sparked my interest in how marketing creates value for brands.",
+			"Since then, I've led sales, marketing and business development across fashion, hospitality, facility services, education and consulting. Highlights include securing eight commercial contracts worth $400,000 in annual revenue and growing inbound service inquiries by 240%.",
+			"My studies took me from Brands and Communications Management at the University of Professional Studies, Accra (UPSA) to a Master's in Global Health Policy and Management at Brandeis University's Heller School, here in Massachusetts. That journey sharpened how I think about people, data and impact.",
+			'Along the way, I noticed something: every business has real value to offer, but not every business knows how to communicate it.',
+			"That's why I co-founded Stained Fruit. From Boston, I lead strategy, brand development, marketing and growth, helping entrepreneurs and established businesses define who they are, show what makes them different, and connect with the people they want to reach."
+		],
+		closing: "Because being seen isn't enough. Brands need to be understood, remembered and chosen.",
+		links: [
+			{ label: 'Book a strategy call', href: '/contact' }
+		]
+	},
+	{
+		name: 'Donald Germain',
+		role: 'Co-Founder | Director of Photography & Videography',
+		image: '/team/donald.webp',
+		paragraphs: [
+			"I was born and raised in Haiti, surrounded by vivid color, music and a culture where every celebration is felt deeply. At 16, I moved to the United States, and I brought that way of seeing the world with me.",
+			"For seven years, I've photographed weddings, portraits, families and milestone celebrations across New England. Along the way, I realized I didn't just want to capture emotion. I wanted to give it color and depth, so people don't just see an image, they feel it.",
+			"That's what led me to co-found Stained Fruit, where I lead all photography and videography. Today I bring the same eye to businesses and brands, because every company has a personality, and every brand has a story worth telling well.",
+			"Whether it's a brand campaign, a product launch or a milestone celebration, my goal is the same: give emotion a color, and every story its own identity."
+		],
+		closing: "I don't just want you to see my work. I want you to feel it.",
+		note: 'I work in English, Haitian Creole and French. M pale kreyòl ak franse. · Je parle créole et français.',
+		links: [
+			{ label: "See Donald's work", href: '/studio' },
+			{ label: 'Book a session', href: '/contact' }
+		]
+	},
 ]
 
 export const footer_links = [
@@ -201,8 +311,8 @@ export const footer_links = [
 				href: '/services/branding'
 			},
 			{
-				title: 'Photography',
-				href: '/services/photography-and-videography'
+				title: 'Studio',
+				href: '/studio'
 			},
 			{
 				title: 'Web Development',

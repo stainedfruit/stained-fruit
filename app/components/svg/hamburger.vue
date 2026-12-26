@@ -1,3 +1,8 @@
 <template>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="current" fill-rule="evenodd" d="M20.75 7a.75.75 0 0 1-.75.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 .75.75m0 5a.75.75 0 0 1-.75.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 .75.75m0 5a.75.75 0 0 1-.75.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 .75.75" clip-rule="evenodd"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="21.1" height="4.925" viewBox="0 0 21.1 4.925">
+  <title>Untitled-1</title>
+  <g>
+    <path d="M0 0 L21.1 0 L21.1 0.95 L0 0.95 Z M10.45 3.975 L21.1 3.975 L21.1 4.925 L10.45 4.925 Z" fill="currentColor"/>
+  </g>
+</svg>
 </template>

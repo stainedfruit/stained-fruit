@@ -33,7 +33,7 @@ div
 			.breadcrumb(class="flex items-center gap-2 text-sm text-zinc-500")
 				NuxtLink(to="/" class="hover:text-black transition-colors") Home
 				span /
-				NuxtLink(to="/services/photography-and-videography" class="hover:text-black transition-colors") Photography
+				NuxtLink(to="/studio" class="hover:text-black transition-colors") Photography
 				span /
 				span(class="text-black") Packages
 			.heading(class="flex flex-col gap-4")
@@ -47,7 +47,7 @@ div
 					v-for="tab in photographyTabs"
 					:key="tab.id"
 					@click="activeTab = tab.id"
-					:class="['px-4 lg:px-6 py-2 lg:py-3 text-sm lg:text-base font-medium transition-all duration-300 rounded-lg', activeTab === tab.id ? 'bg-brand-black text-white' : 'bg-transparent text-zinc-600 hover:bg-zinc-100']"
+					:class="['px-4 lg:px-6 py-2 lg:py-3 text-sm lg:text-base font-medium transition-all duration-300', activeTab === tab.id ? 'bg-brand-black text-white' : 'bg-transparent text-zinc-600 hover:bg-zinc-100']"
 				) {{ tab.label }}
 
 			.tab-panel(
@@ -64,15 +64,15 @@ div
 						p(v-if="pkg.description" class="text-zinc-600 leading-relaxed mt-6") {{ pkg.description }}
 						NuxtLink(
 							to="/contact"
-							class="inline-block mt-8 bg-brand-black text-white px-8 py-3 rounded-lg font-medium hover:bg-zinc-800 transition-colors duration-300"
+							class="inline-block mt-8 bg-brand-black text-white px-8 py-3 font-medium hover:bg-zinc-800 transition-colors duration-300"
 						) Enquire Now
 
 				p(v-if="!packagesByTab[tab.id].length" class="text-zinc-500 py-8") No packages available in this category.
 
 	section#cta(class="mb-20")
 		.cta-container(class="px-4 lg:px-16")
-			div(class="bg-brand-black p-8 py-16 lg:py-20 rounded-lg flex flex-col items-center justify-center text-center gap-6")
+			div(class="bg-brand-black p-8 py-16 lg:py-20 flex flex-col items-center justify-center text-center gap-6")
 				h2(class="font-outfit text-2xl lg:text-3xl font-medium text-white") Ready to book your session?
 				p(class="text-zinc-400 max-w-2xl") Contact us today to discuss your photography needs and let us help you capture your most important moments.
-				NuxtLink(to="/contact" class="bg-brand-yellow text-brand-black px-8 py-3 rounded-lg font-medium hover:bg-brand-accent transition-colors duration-300") Get in Touch
+				NuxtLink(to="/contact" class="bg-brand-yellow text-brand-black px-8 py-3 font-medium hover:bg-brand-accent transition-colors duration-300") Get in Touch
 </template>

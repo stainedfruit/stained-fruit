@@ -27,5 +27,11 @@ export default defineNuxtConfig({
 			deployConfig: true,
 			nodeCompat: true
 		}
+	},
+
+	routeRules: {
+		'/services/photography-and-videography': {
+			redirect: { to: '/studio', statusCode: 301 }
+		},
 	}
 })

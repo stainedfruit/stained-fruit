@@ -1,68 +1,62 @@
 <script setup lang="ts">
-import { aboutApproach, aboutStats, aboutValues } from '~/assets/data'
+import { teamMembers } from '~/assets/data'
 
 const settings = useSettings()
+const nuxtApp = useNuxtApp()
+
+const root = ref<HTMLElement | null>(null)
+const headline = ref<HTMLElement | null>(null)
+const intro = ref<HTMLElement | null>(null)
+const filterDefs = ref<SVGSVGElement | null>(null)
+let pageAnimation: ReturnType<typeof animateAboutPage> | null = null
+
+onMounted(() => {
+	if (!root.value) return
+
+	pageAnimation = animateAboutPage(root.value, {
+		gsap: nuxtApp.$gsap,
+		SplitText: nuxtApp.$SplitText,
+		headline: headline.value,
+		intro: intro.value,
+		filterDefs: filterDefs.value,
+		fontsReady: document.fonts.ready,
+	})
+})
+
+onBeforeUnmount(() => {
+	pageAnimation?.destroy()
+})
 
 useHead({
-	title: () => `About - ${settings.value.siteName} | ${settings.value.ogSiteName}`,
+	title: () => `Meet the Team - ${settings.value.siteName} | ${settings.value.ogSiteName}`,
 	meta: [
-		{	name: 'description',
-			content: 'Learn about Strained Fruit, a creative design & marketing agency focused on creating bespoke and interactive web experiences for aspiring and established brands and enterprises.'
+		{
+			name: 'description',
+			content: "Meet Terrick and Donald, the co-founders behind Stained Fruit: strategic growth and creative vision brought together to help brands be understood, remembered and chosen."
 		},
 	],
 })
 </script>
 
 <template lang="pug">
-div
-	section#hero(class="relative min-h-[60vh] lg:min-h-[80vh] flex items-center bg-gray-100 overflow-hidden")
-		.hero-content(class="px-4 lg:px-16 py-20 lg:py-32 flex flex-col gap-8")
-			.breadcrumb(class="flex items-center gap-2 text-sm text-zinc-500")
-				NuxtLink(to="/" class="hover:text-black transition-colors") Home
-				span /
-				span(class="text-black") About Us
+div(ref="root")
+	svg(ref="filterDefs" aria-hidden="true" class="pointer-events-none absolute h-0 w-0 overflow-hidden")
+	section#hero(class="relative pt-40 pb-0 lg:pt-40 lg:pb-0 flex items-center overflow-hidden")
+		.hero-bg(data-hero-bg class="absolute inset-0 -z-10 bg-gray-100 [clip-path:inset(0_0_100%_0)]")
+		.hero-content(class="relative px-4 lg:px-16 py-20 lg:py-32 flex flex-col gap-8")
 			.heading(class="flex flex-col gap-4")
-				h1(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") Stained Fruit
-				p(class="text-zinc-500 max-w-3xl") We're a creative design & marketing agency focused on creating bespoke and interactive web experiences for aspiring and established brands and enterprises.
+				h1(ref="headline" class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight opacity-0") Meet the Team
+				p(ref="intro" class="text-zinc-500 max-w-3xl opacity-0") Stained Fruit is built on two strengths: strategic growth and creative vision. One of us makes sure your brand reaches the right people and moves your business forward; the other brings your story to life through the lens.
 
-	section#story(class="py-20 lg:py-32")
-		.story-container(class="px-4 lg:px-16")
-			.story-grid(class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16")
-				.story-content(class="flex flex-col gap-8")
-					.heading(class="flex flex-col gap-2")
-						p(class="text-brand-accent") Our Story
-						h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") Who We Are
-					p(class="text-zinc-500 leading-relaxed") Stained Fruit is a creative agency specializing in helping brands stand out in the digital landscape. Our multidisciplinary team combines design, strategy, and marketing expertise to create unique web experiences, compelling brand identities, and innovative campaigns for both startups and established businesses.
-					p(class="text-zinc-500 leading-relaxed") We value close collaboration with every client, prioritizing open communication and a shared vision throughout the project. Our services span website and UI design, brand development, digital marketing, and content creation, all tailored to drive real results.
-					p(class="text-zinc-500 leading-relaxed") What sets us apart is our dedication to creativity, forward-thinking solutions, and a relentless pursuit of excellence. We embrace new technologies and trends to ensure our clients stay ahead. At Stained Fruit, we don't just deliver creative services—we forge genuine partnerships for growth and success.
-				.story-image
-					.photo(class="aspect-[16/11] overflow-hidden bg-gray-100 rounded-lg")
-						NuxtImg(src="/home-slider/6.webp" alt="Stained Fruit Team" class="w-full h-full object-cover object-center" sizes="sm:400px md:800px lg:1200px xl:1600px" quality="80" format="webp")
+	section#team(class="py-20 lg:py-32")
+		.team-container(class="px-4 lg:px-16")
+			TeamSlider(:members="teamMembers" data-reveal)
 
-	section#values(class="lg:px-16")
-		.values-container(class="px-8 lg:px-20 py-20 lg:py-32 bg-[#232323] lg:rounded-lg")
-			.values-grid(class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12")
-				.value-item(v-for="value in aboutValues" :key="value.title" class="flex flex-col gap-4")
-					h3(class="font-outfit text-xl lg:text-2xl font-medium text-white capitalize tracking-tight") {{ value.title }}
-					p(class="text-zinc-400 leading-relaxed") {{ value.content }}
-
-	section#approach(class="py-20 lg:py-32")
-		.approach-container(class="px-4 lg:px-16 max-w-7xl mx-auto")
-			.heading(class="flex flex-col gap-4 mb-16 text-center")
-				p(class="text-brand-accent") How We Work
-				h2(class="font-outfit text-3xl lg:text-4xl lg:font-medium tracking-tight capitalize") Our Approach
-				p(class="text-zinc-500 w-full lg:w-2/3 mx-auto") We follow a structured yet flexible process that ensures your vision comes to life while maintaining the highest quality standards.
-			.approach-grid(class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16")
-				.approach-item(v-for="step in aboutApproach" :key="step.step" class="flex flex-col gap-6 group")
-					.number(class="text-6xl lg:text-8xl font-outfit font-light text-zinc-200 leading-none") {{ step.step }}
-					.content(class="flex flex-col gap-4")
-						h3(class="font-outfit text-2xl lg:text-3xl font-medium tracking-tight capitalize group-hover:text-brand-yellow duration-300") {{ step.title }}
-						p(class="text-zinc-500 leading-relaxed") {{ step.content }}
-
-	section#stats(class="py-20 lg:py-32 bg-gray-50")
-		.stats-container(class="px-4 lg:px-16 max-w-7xl mx-auto")
-			.stats-grid(class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12")
-				.stat-item(v-for="stat in aboutStats" :key="stat.label" class="flex flex-col gap-2 text-center")
-					.number(class="font-outfit text-4xl lg:text-5xl font-medium") {{ stat.value }}
-					.label(class="text-zinc-500 text-sm lg:text-base") {{ stat.label }}
+	section#cta(class="mb-20" data-reveal)
+		.cta-container(class="px-4 lg:px-16")
+			div(class="bg-brand-black p-8 py-16 lg:py-20 flex flex-col items-center justify-center text-center gap-6")
+				h2(data-reveal-item class="font-outfit text-2xl lg:text-3xl font-medium text-white") Let's create something worth remembering.
+				p(data-reveal-item class="text-zinc-400 max-w-2xl") Whether you're planning a celebration or growing a business, we'd love to hear your story.
+				.cta-links(data-reveal-item class="flex flex-col sm:flex-row items-center gap-4 pt-2")
+					NuxtLink(to="/contact" class="bg-white text-brand-black px-8 py-3 font-medium hover:bg-brand-accent transition-colors duration-300") Book a free 20-minute strategy call
 </template>

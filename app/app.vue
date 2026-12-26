@@ -1,17 +1,12 @@
 <script setup lang="ts">
-const { $lenis } = useNuxtApp()
 const settings = useSettings()
+
+const pageTransition = usePageTransition()
 
 const show = ref(false)
 
 const toggleShow = () => {
 	show.value = !show.value
-
-	if (show.value) {
-		$lenis?.stop()
-	} else {
-		$lenis?.start()
-	}
 }
 
 useHead({
@@ -49,6 +44,6 @@ useSeoMeta({
 	app-header(@toggle-show="toggleShow" :show="show")
 	Navigation(:show="show" @toggle-show="toggleShow")
 	main(class="grow")
-		NuxtPage
+		NuxtPage(:transition="pageTransition")
 	//- app-footer(v-if="$route.path !== '/'")
 </template>

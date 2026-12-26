@@ -29,14 +29,14 @@ footer(class="py-20 flex flex-col gap-12 lg:gap-32 selection:!bg-black")
 			.column(class="flex flex-col gap-6")
 				h2(class="text-sm font-medium") Company
 				ul(class="text-zinc-500 flex flex-col gap-2")
-					li #[NuxtLink(to="/about" class="hover:underline hover:text-black duration-300") About]
+					li #[NuxtLink(to="/about" class="hover:underline hover:text-black duration-300") Meet the Team]
 					li #[NuxtLink(to="/contact" class="hover:underline hover:text-black duration-300") Contact]
 			.column(class="flex flex-col gap-6")
 				h2(class="text-sm font-medium") Services
 				ul(class="text-zinc-500 flex flex-wrap lg:h-[100px] flex-col gap-y-2 gap-x-20")
 					li #[NuxtLink(to="/services/marketing-research-and-strategy" class="hover:underline hover:text-black duration-300") Marketing]
 					li #[NuxtLink(to="/services/branding" class="hover:underline hover:text-black duration-300") Branding]
-					li #[NuxtLink(to="/services/photography-and-videography" class="hover:underline hover:text-black duration-300") Photography]
+					li #[NuxtLink(to="/studio" class="hover:underline hover:text-black duration-300") Studio]
 					li #[NuxtLink(to="/services/web-development-and-management" class="hover:underline hover:text-black duration-300") Web Development]
 					li #[NuxtLink(to="/services/ai" class="hover:underline hover:text-black duration-300") AI Integration]
 			.column(class="flex flex-col gap-6")

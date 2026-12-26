@@ -5,7 +5,7 @@ export default function () {
 			href: "/",
 		},
 		{
-			name: "Our Agency",
+			name: "The Team",
 			href: "/about",
 		},
 		{
@@ -13,7 +13,7 @@ export default function () {
 			href: "/services",
 			children: [
 				{
-					name: "Marketing Research and Strategy",
+					name: "Marketing",
 					href: "/services/marketing-research-and-strategy",
 				},
 				{
@@ -21,11 +21,11 @@ export default function () {
 					href: "/services/branding",
 				},
 				{
-					name: "Photography and Videography",
-					href: "/services/photography-and-videography",
+					name: "Studio",
+					href: "/studio",
 				},
 				{
-					name: "Web development and management",
+					name: "Web Development",
 					href: "/services/web-development-and-management",
 				},
 				{

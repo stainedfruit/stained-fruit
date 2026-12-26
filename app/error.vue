@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 
-const { $lenis } = useNuxtApp()
 const settings = useSettings()
 
 const props = defineProps<{ error: NuxtError }>()
@@ -14,12 +13,6 @@ const handleError = () => clearError({ redirect: '/' })
 
 const toggleShow = () => {
 	show.value = !show.value
-
-	if (show.value) {
-		$lenis?.stop()
-	} else {
-		$lenis?.start()
-	}
 }
 
 useHead({ title: errorTitle })
@@ -50,7 +43,7 @@ useSeoMeta({
 				div(class="flex flex-col gap-4")
 					h1(class="text-3xl md:text-7xl leading-tight tracking-tight font-outfit capitalize") #[span(class="text-brand-yellow") {{ props.error?.statusCode }}] {{ props.error?.statusMessage ? '-' : '' }} {{ props.error?.statusMessage }}
 					p(class="text-zinc-500") The page you are looking for does not exist.
-				button(class="group bg-transparent hover:bg-black text-black hover:text-white border-2 border-black hover:border-transparent px-6 py-2 rounded-xl flex items-center gap-2 pointer-events-auto w-fit mx-auto transition-all duration-300" @click="handleError")
+				button(class="group bg-transparent hover:bg-black text-black hover:text-white border-2 border-black hover:border-transparent px-6 py-2 flex items-center gap-2 pointer-events-auto w-fit mx-auto transition-all duration-300" @click="handleError")
 					p(class="capitalize") Back to Home
 					svg-arrow(class="h-6 w-0 opacity-0 -translate-x-2 overflow-hidden transition-all duration-300 group-hover:w-6 group-hover:opacity-100 group-hover:translate-x-0")
 	app-footer

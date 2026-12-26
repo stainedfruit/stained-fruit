@@ -11,6 +11,7 @@ const emit = defineEmits<{ toggleShow: [] }>()
 const { $gsap } = useNuxtApp()
 
 const menu = ref<HTMLElement>()
+const backdrop = ref<HTMLElement>()
 const mainList = ref<HTMLElement[]>([])
 const childrenList = ref<HTMLElement[]>([])
 const backButton = ref<HTMLElement>()
@@ -95,9 +96,14 @@ const handleItemClick = (item: NavItem, event?: Event) => {
 
 watch(() => props.show, (isOpen) => {
 	if (!isOpen) {
+		$gsap.to(backdrop.value, {
+			opacity: 0,
+			duration: 0.5,
+			ease: 'power3.in',
+		})
 		$gsap.to(menu.value, {
 			duration: 0.5,
-			yPercent: -100,
+			xPercent: 100,
 			ease: 'power3.in',
 			opacity: 0,
 			onComplete: () => {
@@ -114,20 +120,21 @@ watch(() => props.show, (isOpen) => {
 	currentParent.value = null
 
 	nextTick(() => {
-		$gsap.set(mainList.value, { y: 50, opacity: 0 })
+		$gsap.set(mainList.value, { x: 40, opacity: 0 })
 		$gsap.set(childrenList.value, { x: SLIDE_DISTANCE, opacity: 0 })
+		$gsap.fromTo(backdrop.value, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' })
 
 		if (backButton.value) {
 			$gsap.set(backButton.value, { opacity: 0 })
 		}
 
 		$gsap.from(menu.value, {
-			yPercent: -100,
+			xPercent: 100,
 			duration: 0.8,
 			ease: 'power4.out',
 			onComplete: () => {
 				$gsap.to(mainList.value, {
-					y: 0,
+					x: 0,
 					opacity: 1,
 					duration: 0.3,
 					stagger: 0.1,
@@ -141,7 +148,21 @@ watch(() => props.show, (isOpen) => {
 
 <template lang="pug">
 div
-	nav(ref="menu" v-if="isVisible" class="fixed top-0 right-0 z-40 bg-white w-full h-dvh px-4 lg:px-16 py-20 flex items-end")
+	.backdrop(
+		v-if="isVisible"
+		ref="backdrop"
+		@click="emit('toggleShow')"
+		class="fixed inset-0 z-30 bg-black/40 backdrop-blur-md"
+		aria-hidden="true"
+	)
+	nav(ref="menu" v-if="isVisible" class="fixed top-0 right-0 z-40 bg-black text-white w-full md:w-1/2 lg:w-1/3 h-dvh px-6 lg:px-12 py-20 flex items-end overflow-hidden")
+		button(
+			type="button"
+			aria-label="Close menu"
+			@click="emit('toggleShow')"
+			class="absolute top-14 right-4 md:right-16 z-10 p-0 leading-none cursor-pointer text-white hover:text-brand-yellow duration-300"
+		)
+			svg-close(class="size-8")
 		div(class="w-full relative")
 			button(
 				v-if="currentView === 'children'"
@@ -151,7 +172,7 @@ div
 			)
 				span ← Back
 
-			ul(v-if="currentView === 'main'" class="*:tracking-tight uppercase font-light space-y-4 text-4xl lg:text-6xl pt-12 font-manrope")
+			ul(v-if="currentView === 'main'" class="*:tracking-tight uppercase font-light space-y-4 text-3xl lg:text-4xl pt-12 font-manrope")
 				li(ref="mainList" v-for="item in nav" :key="item.name")
 					span(
 						v-if="item.children?.length"
@@ -166,7 +187,7 @@ div
 						class="hover:text-brand-yellow duration-300"
 					) {{ item.name }}
 
-			ul(v-if="currentView === 'children' && currentParent" class="*:tracking-tight uppercase font-light space-y-4 text-xl lg:text-4xl pt-12 font-manrope w-full")
+			ul(v-if="currentView === 'children' && currentParent" class="*:tracking-tight uppercase font-light space-y-4 text-lg lg:text-2xl pt-12 font-manrope w-full")
 				li(ref="childrenList" v-for="child in currentParent.children" :key="child.name")
 					NuxtLink(
 						:to="child.href"

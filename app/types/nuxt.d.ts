@@ -1,5 +1,3 @@
-import type Lenis from 'lenis'
-
 type Gsap = typeof import('gsap')['gsap']
 type ScrollTrigger = typeof import('gsap/all')['ScrollTrigger']
 type SplitText = typeof import('gsap/all')['SplitText']
@@ -9,7 +7,6 @@ declare module '#app' {
 		$gsap: Gsap
 		$ScrollTrigger: ScrollTrigger
 		$SplitText: SplitText
-		$lenis: Lenis
 	}
 }
 
